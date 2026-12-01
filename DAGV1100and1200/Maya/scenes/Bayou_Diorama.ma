@@ -1,6 +1,6 @@
 //Maya ASCII 2027 scene
 //Name: Bayou_Diorama.ma
-//Last modified: Tue, Dec 01, 2026 03:00:44 PM
+//Last modified: Tue, Dec 01, 2026 03:56:20 PM
 //Codeset: 1252
 file -rdi 1 -ns "FloorMesh" -rfn "FloorMeshRN" -op "v=0;" -typ "mayaAscii" "C:/Github/Essentials/DAGV1100and1200/Maya//assets/MiniBayou/FloorMesh.ma";
 file -rdi 1 -ns "Wall_Mesh" -rfn "Wall_MeshRN" -op "v=0;" -typ "mayaAscii" "C:/Github/Essentials/DAGV1100and1200/Maya//assets/MiniBayou/Wall Mesh.ma";
@@ -24,6 +24,8 @@ file -rdi 1 -ns "TVMesh" -rfn "TVMeshRN" -op "v=0;" -typ "mayaAscii" "C:/Github/
 file -rdi 1 -ns "CokeBottleMesh" -rfn "CokeBottleMeshRN" -op "v=0;" -typ "mayaAscii"
 		 "C:/Github/Essentials/DAGV1100and1200/Maya//assets/MiniBayou/CokeBottleMesh.ma";
 file -rdi 1 -ns "ShelfMesh" -rfn "ShelfMeshRN" -op "v=0;" -typ "mayaAscii" "C:/Github/Essentials/DAGV1100and1200/Maya//assets/MiniBayou/ShelfMesh.ma";
+file -rdi 1 -ns "Curtain_Mesh" -rfn "Curtain_MeshRN" -op "v=0;" -typ "mayaAscii"
+		 "C:/Github/Essentials/DAGV1100and1200/Maya//assets/MiniBayou/Curtain Mesh.ma";
 file -r -ns "FloorMesh" -dr 1 -rfn "FloorMeshRN" -op "v=0;" -typ "mayaAscii" "C:/Github/Essentials/DAGV1100and1200/Maya//assets/MiniBayou/FloorMesh.ma";
 file -r -ns "Wall_Mesh" -dr 1 -rfn "Wall_MeshRN" -op "v=0;" -typ "mayaAscii" "C:/Github/Essentials/DAGV1100and1200/Maya//assets/MiniBayou/Wall Mesh.ma";
 file -r -ns "Dock_Mesh" -dr 1 -rfn "Dock_MeshRN" -op "v=0;" -typ "mayaAscii" "C:/Github/Essentials/DAGV1100and1200/Maya//assets/MiniBayou/Dock Mesh.ma";
@@ -45,6 +47,8 @@ file -r -ns "TVMesh" -dr 1 -rfn "TVMeshRN" -op "v=0;" -typ "mayaAscii" "C:/Githu
 file -r -ns "CokeBottleMesh" -dr 1 -rfn "CokeBottleMeshRN" -op "v=0;" -typ "mayaAscii"
 		 "C:/Github/Essentials/DAGV1100and1200/Maya//assets/MiniBayou/CokeBottleMesh.ma";
 file -r -ns "ShelfMesh" -dr 1 -rfn "ShelfMeshRN" -op "v=0;" -typ "mayaAscii" "C:/Github/Essentials/DAGV1100and1200/Maya//assets/MiniBayou/ShelfMesh.ma";
+file -r -ns "Curtain_Mesh" -dr 1 -rfn "Curtain_MeshRN" -op "v=0;" -typ "mayaAscii"
+		 "C:/Github/Essentials/DAGV1100and1200/Maya//assets/MiniBayou/Curtain Mesh.ma";
 requires maya "2027";
 requires "stereoCamera" "10.0";
 requires "mtoa" "5.6.2";
@@ -55,17 +59,17 @@ fileInfo "product" "Maya 2027";
 fileInfo "version" "2027";
 fileInfo "cutIdentifier" "202607171511-52c21617ee";
 fileInfo "osv" "Windows 11 Home v2009 (Build: 26300)";
-fileInfo "UUID" "D3CB5808-4682-B7C4-95CB-8B8BF3DB0D24";
+fileInfo "UUID" "64031473-45D6-3B4C-C186-B2BE5F50DB6D";
 createNode transform -s -n "persp";
 	rename -uid "95964A76-4543-3AD9-891A-11A0F841F8A0";
 	setAttr ".v" no;
-	setAttr ".t" -type "double3" 33.676880354180433 30.881875248633534 37.855864564671101 ;
-	setAttr ".r" -type "double3" -26.138352729601234 44.599999999999888 2.2334538879380601e-15 ;
+	setAttr ".t" -type "double3" 34.754638743671315 27.771496180682906 36.768794678680671 ;
+	setAttr ".r" -type "double3" -23.738352729606017 44.200000000003676 2.2182365887200946e-15 ;
 createNode camera -s -n "perspShape" -p "persp";
 	rename -uid "95D5FCD8-482C-04F1-E704-E8ABB27D67ED";
 	setAttr -k off ".v" no;
 	setAttr ".fl" 34.999999999999993;
-	setAttr ".coi" 57.262039183474926;
+	setAttr ".coi" 63.343683031890066;
 	setAttr ".imn" -type "string" "persp";
 	setAttr ".den" -type "string" "persp_depth";
 	setAttr ".man" -type "string" "persp_mask";
@@ -23113,7 +23117,7 @@ createNode mesh -n "CokeBottleMesh1" -p "revolvedSurface2";
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
 createNode lightLinker -s -n "lightLinker1";
-	rename -uid "BD46F963-4212-8213-6CDC-E8AA1153DB5D";
+	rename -uid "A0BB3850-4198-D684-F076-3C81C46F7A40";
 	setAttr -s 3 ".lnk";
 	setAttr -s 3 ".slnk";
 createNode UsdDefaultSettings -n "UsdDefaultRenderSettings";
@@ -23123,16 +23127,16 @@ createNode UsdDefaultSettings -n "UsdDefaultRenderSettings";
 	setAttr ".asp" -type "string" "UsdDefaultRenderSettings,/Render/SceneRenderSettings";
 lockNode -l 1 ;
 createNode shapeEditorManager -n "shapeEditorManager";
-	rename -uid "DD9A6B97-40B0-8E82-524D-A09AB1956B05";
+	rename -uid "DE6A5560-43B8-3972-D1A0-2C97552BECCC";
 createNode poseInterpolatorManager -n "poseInterpolatorManager";
-	rename -uid "AD1B0F5B-410D-F2AC-5EBD-49AAFD919AEB";
+	rename -uid "C2EE4E3E-4FEE-F2F4-6942-5BA53C80F72D";
 createNode displayLayerManager -n "layerManager";
-	rename -uid "24E7B6AE-4481-38AD-6994-3CBA7A4540BA";
+	rename -uid "CBDA5815-404D-B2A5-9002-7A959734216D";
 createNode displayLayer -n "defaultLayer";
 	rename -uid "C2AFE59B-42A1-219D-B9D4-F59ACB8B6A54";
 	setAttr ".ufem" -type "stringArray" 0  ;
 createNode renderLayerManager -n "renderLayerManager";
-	rename -uid "33B22FE9-4F66-37F8-467D-5EB8AFE21139";
+	rename -uid "54BB9024-4469-C813-968A-4CA874A2373D";
 createNode renderLayer -n "defaultRenderLayer";
 	rename -uid "E4597283-4DAE-6F96-85FA-87901F930D73";
 	setAttr ".g" yes;
@@ -23257,7 +23261,9 @@ createNode reference -n "PIllow_MeshRN";
 	rename -uid "778AFADD-4775-9052-81D2-F68401EB5C42";
 	setAttr ".ed" -type "dataReferenceEdits" 
 		"PIllow_MeshRN"
-		"PIllow_MeshRN" 0;
+		"PIllow_MeshRN" 0
+		"PIllow_MeshRN" 1
+		2 "|PIllow_Mesh:pCube149" "scale" " -type \"double3\" 1.14666690707628227 1.14666690707628227 1.14666690707628227";
 	setAttr ".ptag" -type "string" "";
 lockNode -l 1 ;
 createNode reference -n "Porch_Table_MeshRN";
@@ -23271,7 +23277,9 @@ createNode reference -n "Rocking_Chair_MeshRN";
 	rename -uid "43912CF2-4C1A-46E7-291F-AEA58468227B";
 	setAttr ".ed" -type "dataReferenceEdits" 
 		"Rocking_Chair_MeshRN"
-		"Rocking_Chair_MeshRN" 0;
+		"Rocking_Chair_MeshRN" 0
+		"Rocking_Chair_MeshRN" 1
+		2 "|Rocking_Chair_Mesh:pCylinder25" "translate" " -type \"double3\" 0.79514343217443084 0 0.11070319111042171";
 	setAttr ".ptag" -type "string" "";
 lockNode -l 1 ;
 createNode reference -n "TVMeshRN";
@@ -23313,6 +23321,13 @@ createNode reference -n "ShelfMeshRN";
 		2 "|ShelfMesh:BookShelfMesh" "scalePivotTranslate" " -type \"double3\" 0 0 0.034499042174846645";
 	setAttr ".ptag" -type "string" "";
 lockNode -l 1 ;
+createNode reference -n "Curtain_MeshRN";
+	rename -uid "D82F7A68-4A90-4806-006A-9E918ACAE438";
+	setAttr ".ed" -type "dataReferenceEdits" 
+		"Curtain_MeshRN"
+		"Curtain_MeshRN" 0;
+	setAttr ".ptag" -type "string" "";
+lockNode -l 1 ;
 select -ne :time1;
 	setAttr ".o" 1;
 	setAttr ".unw" 1;
@@ -23331,7 +23346,7 @@ select -ne :defaultShaderList1;
 select -ne :postProcessList1;
 	setAttr -s 2 ".p";
 select -ne :defaultRenderingList1;
-	setAttr -s 5 ".r";
+	setAttr -s 6 ".r";
 select -ne :standardSurface1;
 	setAttr ".bc" -type "float3" 0.40000001 0.40000001 0.40000001 ;
 	setAttr ".sr" 0.5;
@@ -23339,9 +23354,9 @@ select -ne :openPBR_shader1;
 	setAttr ".bc" -type "float3" 0.40000001 0.40000001 0.40000001 ;
 	setAttr ".sr" 0.5;
 select -ne :initialShadingGroup;
-	setAttr -s 27 ".dsm";
+	setAttr -s 29 ".dsm";
 	setAttr ".ro" yes;
-	setAttr -s 10 ".gn";
+	setAttr -s 11 ".gn";
 select -ne :initialParticleSE;
 	setAttr ".ro" yes;
 select -ne :defaultRenderGlobals;
