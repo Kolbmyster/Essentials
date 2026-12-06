@@ -1,17 +1,18 @@
 //Maya ASCII 2027 scene
 //Name: Smoke Stack Mesh.ma
-//Last modified: Wed, Dec 02, 2026 09:55:00 PM
+//Last modified: Sun, Dec 06, 2026 01:49:53 AM
 //Codeset: 1252
 requires maya "2027";
 requires "stereoCamera" "10.0";
 requires "mtoa" "5.6.2";
+requires -nodeType "UsdDefaultSettings" -dataType "pxrUsdStageData" "mayaUsdPlugin" "0.37.0";
 currentUnit -l centimeter -a degree -t film;
 fileInfo "application" "maya";
 fileInfo "product" "Maya 2027";
 fileInfo "version" "2027";
 fileInfo "cutIdentifier" "202607171511-52c21617ee";
 fileInfo "osv" "Windows 11 Home v2009 (Build: 26300)";
-fileInfo "UUID" "01682723-42DB-C6B5-C7D8-99A7FDE2E3EF";
+fileInfo "UUID" "10AD4426-410B-65D4-1E76-77900B8672A7";
 createNode transform -n "SmokeStackMesh";
 	rename -uid "D283A07D-49A0-61A7-5D6C-20BDA2BDC6AA";
 	setAttr ".rp" -type "double3" 5.6229491579040722 17.102580025122283 -10.590081214904785 ;
@@ -19,6 +20,19 @@ createNode transform -n "SmokeStackMesh";
 createNode mesh -n "SmokeStackMeshShape" -p "SmokeStackMesh";
 	rename -uid "CF35EA1B-4C4F-E0E4-8403-999552C2930B";
 	setAttr -k off ".v";
+	setAttr -s 2 ".iog[0].og";
+	setAttr ".vir" yes;
+	setAttr ".vif" yes;
+	setAttr ".pv" -type "double2" 0.83174824714660645 0.40867149829864502 ;
+	setAttr ".uvst[0].uvsn" -type "string" "map1";
+	setAttr ".cuvs" -type "string" "map1";
+	setAttr ".dcc" -type "string" "Ambient+Diffuse";
+	setAttr ".covm[0]"  0 1 1;
+	setAttr ".cdvm[0]"  0 1 1;
+createNode mesh -n "polySurfaceShape1" -p "SmokeStackMesh";
+	rename -uid "B0FC9763-4D5D-AFD5-2976-5D98746B9F38";
+	setAttr -k off ".v";
+	setAttr ".io" yes;
 	setAttr ".iog[0].og[0].gcl" -type "componentList" 1 "f[0:260]";
 	setAttr ".vir" yes;
 	setAttr ".vif" yes;
@@ -846,12 +860,889 @@ createNode mesh -n "SmokeStackMeshShape" -p "SmokeStackMesh";
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode groupId -n "groupId457";
-	rename -uid "99CD6D1B-479C-2F7E-5A56-109418ACE842";
+createNode transform -s -n "persp";
+	rename -uid "524523C9-40A9-7426-2A95-EF87524D35EA";
+	setAttr ".v" no;
+	setAttr ".t" -type "double3" 9.6677435112355923 20.719806164223012 -4.4379206437010925 ;
+	setAttr ".r" -type "double3" -23.138352729602246 38.200000000000031 0 ;
+createNode camera -s -n "perspShape" -p "persp";
+	rename -uid "DE9FCDE4-4520-1917-567E-07AAA4133F21";
+	setAttr -k off ".v" no;
+	setAttr ".fl" 34.999999999999993;
+	setAttr ".coi" 12.880503908218071;
+	setAttr ".imn" -type "string" "persp";
+	setAttr ".den" -type "string" "persp_depth";
+	setAttr ".man" -type "string" "persp_mask";
+	setAttr ".hc" -type "string" "viewSet -p %camera";
+createNode transform -s -n "top";
+	rename -uid "332BBD69-4AF1-01A9-8CD0-29B11F649EDB";
+	setAttr ".v" no;
+	setAttr ".t" -type "double3" 0 1000.1 0 ;
+	setAttr ".r" -type "double3" -90 0 0 ;
+createNode camera -s -n "topShape" -p "top";
+	rename -uid "B028C47F-40EB-D5A7-BE73-9781F232468C";
+	setAttr -k off ".v" no;
+	setAttr ".rnd" no;
+	setAttr ".coi" 1000.1;
+	setAttr ".ow" 30;
+	setAttr ".imn" -type "string" "top";
+	setAttr ".den" -type "string" "top_depth";
+	setAttr ".man" -type "string" "top_mask";
+	setAttr ".hc" -type "string" "viewSet -t %camera";
+	setAttr ".o" yes;
+	setAttr ".ai_translator" -type "string" "orthographic";
+createNode transform -s -n "front";
+	rename -uid "DE8CE89C-40E8-006C-2DE2-3081D2AA6E5D";
+	setAttr ".v" no;
+	setAttr ".t" -type "double3" 0 0 1000.1 ;
+createNode camera -s -n "frontShape" -p "front";
+	rename -uid "6CA264BE-405E-E711-BA24-99996EFA6B94";
+	setAttr -k off ".v" no;
+	setAttr ".rnd" no;
+	setAttr ".coi" 1000.1;
+	setAttr ".ow" 30;
+	setAttr ".imn" -type "string" "front";
+	setAttr ".den" -type "string" "front_depth";
+	setAttr ".man" -type "string" "front_mask";
+	setAttr ".hc" -type "string" "viewSet -f %camera";
+	setAttr ".o" yes;
+	setAttr ".ai_translator" -type "string" "orthographic";
+createNode transform -s -n "side";
+	rename -uid "D1EF5040-4733-1806-85E5-9686A86D5116";
+	setAttr ".v" no;
+	setAttr ".t" -type "double3" 1000.1 0 0 ;
+	setAttr ".r" -type "double3" 0 90 0 ;
+createNode camera -s -n "sideShape" -p "side";
+	rename -uid "88216CE8-420E-9692-3497-2A993196D9E1";
+	setAttr -k off ".v" no;
+	setAttr ".rnd" no;
+	setAttr ".coi" 1000.1;
+	setAttr ".ow" 30;
+	setAttr ".imn" -type "string" "side";
+	setAttr ".den" -type "string" "side_depth";
+	setAttr ".man" -type "string" "side_mask";
+	setAttr ".hc" -type "string" "viewSet -s %camera";
+	setAttr ".o" yes;
+	setAttr ".ai_translator" -type "string" "orthographic";
+createNode lightLinker -s -n "lightLinker1";
+	rename -uid "9837F025-44DC-7551-40D0-8BA800AFB7D1";
+	setAttr -s 2 ".lnk";
+	setAttr -s 2 ".slnk";
+createNode UsdDefaultSettings -n "UsdDefaultRenderSettings";
+	rename -uid "A24C699F-445B-6AF1-995F-DAB0DDA06E4E";
+	setAttr ".srl" -type "string" "#usda 1.0\n(\n    renderSettingsPrimPath = \"/Render/SceneRenderSettings\"\n)\n\ndef Scope \"Render\"\n{\n    def RenderSettings \"SceneRenderSettings\"\n    {\n        custom string adskUsd:externalCamera = \"|persp\" (\n            displayName = \"External Camera\"\n        )\n        rel products = </Render/BeautyProduct>\n    }\n\n    def RenderVar \"color\"\n    {\n        uniform string sourceName = \"color\"\n    }\n\n    def RenderProduct \"BeautyProduct\"\n    {\n        rel orderedVars = </Render/color>\n        token productName = \"./default.png\"\n    }\n}\n\n";
+	setAttr ".ssl" -type "string" "#usda 1.0\n\n";
+	setAttr ".asp" -type "string" "UsdDefaultRenderSettings,/Render/SceneRenderSettings";
+lockNode -l 1 ;
+createNode shapeEditorManager -n "shapeEditorManager";
+	rename -uid "228A0E53-4A78-555F-5083-5DBCB039D587";
+createNode poseInterpolatorManager -n "poseInterpolatorManager";
+	rename -uid "650260C3-46C5-EBAA-8FFE-02A20A846B38";
+createNode displayLayerManager -n "layerManager";
+	rename -uid "1815A9D2-44C4-B2C3-6988-5897E81086CF";
+createNode displayLayer -n "defaultLayer";
+	rename -uid "6DEE9669-4A99-7B56-BD6E-42B99A1B17B8";
+	setAttr ".ufem" -type "stringArray" 0  ;
+createNode renderLayerManager -n "renderLayerManager";
+	rename -uid "7EE9D5AB-47BE-9885-72CD-6EAFD6B1D00B";
+createNode renderLayer -n "defaultRenderLayer";
+	rename -uid "D0A9607D-47B8-A1C3-DCEC-8088024AFF66";
+	setAttr ".g" yes;
+createNode polyMapDel -n "polyMapDel1";
+	rename -uid "C4FA3E02-40EA-1EF9-FFEF-A095471E596D";
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 1 "f[0:260]";
+createNode groupId -n "groupId1";
+	rename -uid "94373FCE-449F-43A2-4E5B-5782397798EB";
 	setAttr ".ihi" 0;
-createNode groupId -n "groupId456";
-	rename -uid "E085B391-4B6B-5EE0-90F7-2D8C38330CE2";
+createNode groupParts -n "groupParts1";
+	rename -uid "7D40B190-4718-DEB9-3947-8386474DAB5E";
 	setAttr ".ihi" 0;
+	setAttr ".ic" -type "componentList" 1 "f[0:260]";
+createNode polyAutoProj -n "polyAutoProj1";
+	rename -uid "EB962DD5-410D-9FCB-A5B0-63A3555E7758";
+	setAttr ".cch" yes;
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 1 "f[0:260]";
+	setAttr ".ix" -type "matrix" 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1;
+	setAttr ".s" -type "double3" 3.9821720123291016 3.9821720123291016 3.9821720123291016 ;
+	setAttr ".ps" 0.20000000298023224;
+	setAttr ".dl" yes;
+createNode polyMapCut -n "polyMapCut1";
+	rename -uid "AA5EFB33-43D9-93AD-D410-8C85A874E560";
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 1 "e[43:45]";
+createNode polyMapCut -n "polyMapCut2";
+	rename -uid "DE59A37A-4473-2A62-09B2-6A90FEF0DD35";
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 4 "e[40:41]" "e[47:51]" "e[53:55]" "e[57:59]";
+createNode polyMapSew -n "polyMapSew1";
+	rename -uid "80EAC648-4CCA-204A-197B-52B028C88B9B";
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 2 "e[0:1]" "e[6:19]";
+createNode polyTweakUV -n "polyTweakUV1";
+	rename -uid "48CE17B6-4CA2-AD69-11E6-8B89FDBBABA4";
+	setAttr ".uopa" yes;
+	setAttr -s 61 ".uvtk";
+	setAttr ".uvtk[0]" -type "float2" 0.017520918 0.39121208 ;
+	setAttr ".uvtk[1]" -type "float2" 0.039499234 0.36651799 ;
+	setAttr ".uvtk[2]" -type "float2" 0.012106948 0.33466902 ;
+	setAttr ".uvtk[3]" -type "float2" 0.0011407963 0.36772808 ;
+	setAttr ".uvtk[4]" -type "float2" 0.12232013 0.3352932 ;
+	setAttr ".uvtk[5]" -type "float2" 0.01192414 0.31230113 ;
+	setAttr ".uvtk[6]" -type "float2" -0.0044731125 0.40777525 ;
+	setAttr ".uvtk[7]" -type "float2" -0.023549337 0.40165141 ;
+	setAttr ".uvtk[8]" -type "float2" -0.022866387 0.41304871 ;
+	setAttr ".uvtk[9]" -type "float2" -0.079146862 0.43016466 ;
+	setAttr ".uvtk[10]" -type "float2" -0.037552271 0.40807202 ;
+	setAttr ".uvtk[11]" -type "float2" -0.16036439 0.43163165 ;
+	setAttr ".uvtk[12]" -type "float2" -0.012361832 0.31508079 ;
+	setAttr ".uvtk[13]" -type "float2" -0.26050562 0.38650766 ;
+	setAttr ".uvtk[14]" -type "float2" -0.045141656 0.23300025 ;
+	setAttr ".uvtk[15]" -type "float2" -0.065094411 0.19635138 ;
+	setAttr ".uvtk[16]" -type "float2" -0.026752761 0.29363939 ;
+	setAttr ".uvtk[17]" -type "float2" -0.043965776 0.35457548 ;
+	setAttr ".uvtk[18]" -type "float2" -0.086391807 0.16644016 ;
+	setAttr ".uvtk[19]" -type "float2" -0.030391056 0.21221665 ;
+	setAttr ".uvtk[20]" -type "float2" 0.041858088 0.26038781 ;
+	setAttr ".uvtk[21]" -type "float2" -0.065661669 0.40244833 ;
+	setAttr ".uvtk[22]" -type "float2" -0.10547778 0.14750847 ;
+	setAttr ".uvtk[23]" -type "float2" -0.069910824 0.13044776 ;
+	setAttr ".uvtk[24]" -type "float2" -0.12218758 0.13996395 ;
+	setAttr ".uvtk[25]" -type "float2" -0.15700379 0.067934111 ;
+	setAttr ".uvtk[26]" -type "float2" -0.08549495 0.13908699 ;
+	setAttr ".uvtk[27]" -type "float2" -0.16628304 0.060370527 ;
+	setAttr ".uvtk[112]" -type "float2" 0.32074741 0.29834577 ;
+	setAttr ".uvtk[113]" -type "float2" 0.40514624 0.25317714 ;
+	setAttr ".uvtk[114]" -type "float2" 0.4074631 0.28782496 ;
+	setAttr ".uvtk[115]" -type "float2" 0.18162292 0.31253627 ;
+	setAttr ".uvtk[116]" -type "float2" 0.31198266 0.26941943 ;
+	setAttr ".uvtk[117]" -type "float2" 0.39521521 0.21770141 ;
+	setAttr ".uvtk[118]" -type "float2" 0.29000303 0.24512824 ;
+	setAttr ".uvtk[119]" -type "float2" 0.38157159 0.1789805 ;
+	setAttr ".uvtk[120]" -type "float2" 0.36389142 0.15047953 ;
+	setAttr ".uvtk[121]" -type "float2" -0.0064446554 0.2017968 ;
+	setAttr ".uvtk[122]" -type "float2" -0.02732422 0.17174456 ;
+	setAttr ".uvtk[123]" -type "float2" -0.037189309 0.14857998 ;
+	setAttr ".uvtk[124]" -type "float2" -0.28723562 0.13516173 ;
+	setAttr ".uvtk[125]" -type "float2" -0.14178862 0.044647031 ;
+	setAttr ".uvtk[126]" -type "float2" -0.34917277 0.32397106 ;
+	setAttr ".uvtk[127]" -type "float2" -0.28377545 0.51186776 ;
+	setAttr ".uvtk[128]" -type "float2" -0.24456647 0.53659034 ;
+	setAttr ".uvtk[372]" -type "float2" 0.37843996 0.19017555 ;
+	setAttr ".uvtk[373]" -type "float2" 0.39141557 0.22690769 ;
+	setAttr ".uvtk[374]" -type "float2" 0.39947024 0.26332238 ;
+	setAttr ".uvtk[375]" -type "float2" -0.077158898 0.42337051 ;
+	setAttr ".uvtk[376]" -type "float2" -0.155175 0.43487582 ;
+	setAttr ".uvtk[377]" -type "float2" -0.25408503 0.40099743 ;
+	setAttr ".uvtk[378]" -type "float2" -0.32446307 0.35306987 ;
+	setAttr ".uvtk[379]" -type "float2" -0.28023902 0.15694973 ;
+	setAttr ".uvtk[380]" -type "float2" -0.14639291 0.051287077 ;
+	setAttr ".uvtk[381]" -type "float2" -0.068957001 0.11231907 ;
+	setAttr ".uvtk[382]" -type "float2" -0.019336807 0.18741037 ;
+	setAttr ".uvtk[383]" -type "float2" -0.0077053681 0.26542506 ;
+	setAttr ".uvtk[384]" -type "float2" -0.021800326 0.32547471 ;
+	setAttr ".uvtk[385]" -type "float2" -0.04426362 0.37341312 ;
+	setAttr ".uvtk[386]" -type "float2" -0.00096813776 0.34823325 ;
+	setAttr ".uvtk[387]" -type "float2" -0.024824008 0.38680366 ;
+createNode polyMapCut -n "polyMapCut3";
+	rename -uid "D6E5D2E6-4D19-971D-F15B-CBA122C4F53A";
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 5 "e[340:341]" "e[343:345]" "e[347:351]" "e[353:355]" "e[357:359]";
+createNode polyMapSew -n "polyMapSew2";
+	rename -uid "BF379DA7-4862-9D00-998F-35A0427165EB";
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 2 "e[300:301]" "e[306:319]";
+createNode polyTweakUV -n "polyTweakUV2";
+	rename -uid "AEE31D4D-446C-3EFE-B450-6CA04F4A9708";
+	setAttr ".uopa" yes;
+	setAttr -s 62 ".uvtk";
+	setAttr ".uvtk[84]" -type "float2" -0.091484994 -0.28004047 ;
+	setAttr ".uvtk[85]" -type "float2" -0.10035671 -0.33075261 ;
+	setAttr ".uvtk[86]" -type "float2" -0.020934917 -0.72032446 ;
+	setAttr ".uvtk[87]" -type "float2" 0.048085898 -0.67384088 ;
+	setAttr ".uvtk[88]" -type "float2" -0.065678395 -0.38713884 ;
+	setAttr ".uvtk[89]" -type "float2" -0.061967514 -0.73884857 ;
+	setAttr ".uvtk[90]" -type "float2" -0.087180108 -0.22993985 ;
+	setAttr ".uvtk[91]" -type "float2" 0.12234983 -0.60376823 ;
+	setAttr ".uvtk[92]" -type "float2" -0.087253362 -0.1875218 ;
+	setAttr ".uvtk[93]" -type "float2" 0.19060749 -0.48879242 ;
+	setAttr ".uvtk[94]" -type "float2" -0.092404395 -0.15450507 ;
+	setAttr ".uvtk[95]" -type "float2" 0.2184079 -0.34266782 ;
+	setAttr ".uvtk[96]" -type "float2" -0.1002204 -0.13718992 ;
+	setAttr ".uvtk[97]" -type "float2" 0.17711118 -0.17760983 ;
+	setAttr ".uvtk[98]" -type "float2" -0.22175467 -0.38778001 ;
+	setAttr ".uvtk[99]" -type "float2" -0.26076299 -0.34708571 ;
+	setAttr ".uvtk[100]" -type "float2" -0.48759326 -0.82577455 ;
+	setAttr ".uvtk[101]" -type "float2" -0.37954673 -0.83597326 ;
+	setAttr ".uvtk[102]" -type "float2" -0.29716909 -0.30043545 ;
+	setAttr ".uvtk[103]" -type "float2" -0.62814558 -0.7817955 ;
+	setAttr ".uvtk[104]" -type "float2" -0.11898518 -0.42856985 ;
+	setAttr ".uvtk[105]" -type "float2" -0.29588848 -0.83288145 ;
+	setAttr ".uvtk[106]" -type "float2" -0.32681841 -0.25457084 ;
+	setAttr ".uvtk[107]" -type "float2" -0.76707923 -0.68855059 ;
+	setAttr ".uvtk[108]" -type "float2" -0.3474915 -0.21153814 ;
+	setAttr ".uvtk[109]" -type "float2" -0.87515974 -0.53442264 ;
+	setAttr ".uvtk[110]" -type "float2" -0.22777691 -0.17862213 ;
+	setAttr ".uvtk[111]" -type "float2" -0.90153086 -0.50652677 ;
+	setAttr ".uvtk[336]" -type "float2" 0.085541911 -0.43845206 ;
+	setAttr ".uvtk[337]" -type "float2" 0.17867661 -0.43362433 ;
+	setAttr ".uvtk[338]" -type "float2" 0.20246714 -0.40494379 ;
+	setAttr ".uvtk[339]" -type "float2" 0.034873791 -0.4185715 ;
+	setAttr ".uvtk[340]" -type "float2" 0.088229455 -0.45084697 ;
+	setAttr ".uvtk[341]" -type "float2" 0.15711474 -0.45517927 ;
+	setAttr ".uvtk[342]" -type "float2" 0.085508473 -0.46023381 ;
+	setAttr ".uvtk[343]" -type "float2" 0.13049424 -0.47187331 ;
+	setAttr ".uvtk[344]" -type "float2" 0.12602141 -0.47791994 ;
+	setAttr ".uvtk[345]" -type "float2" -0.10445231 -0.13238195 ;
+	setAttr ".uvtk[346]" -type "float2" -0.10672265 -0.1366438 ;
+	setAttr ".uvtk[347]" -type "float2" -0.10448492 -0.15416333 ;
+	setAttr ".uvtk[348]" -type "float2" -0.41150782 -0.1039063 ;
+	setAttr ".uvtk[349]" -type "float2" -0.51519227 -0.33513123 ;
+	setAttr ".uvtk[350]" -type "float2" -0.17653765 0.014291376 ;
+	setAttr ".uvtk[351]" -type "float2" 0.054912776 -0.042683274 ;
+	setAttr ".uvtk[352]" -type "float2" 0.055645436 -0.057975799 ;
+	setAttr ".uvtk[369]" -type "float2" 0.15752542 -0.51688504 ;
+	setAttr ".uvtk[370]" -type "float2" 0.19785577 -0.37137416 ;
+	setAttr ".uvtk[371]" -type "float2" 0.17261079 -0.20267096 ;
+	setAttr ".uvtk[372]" -type "float2" -0.17405118 0.015927881 ;
+	setAttr ".uvtk[373]" -type "float2" -0.41627115 -0.084715217 ;
+	setAttr ".uvtk[374]" -type "float2" -0.53239214 -0.30700245 ;
+	setAttr ".uvtk[375]" -type "float2" -0.80882609 -0.66593617 ;
+	setAttr ".uvtk[376]" -type "float2" -0.6790899 -0.76663685 ;
+	setAttr ".uvtk[377]" -type "float2" -0.54191375 -0.81853878 ;
+	setAttr ".uvtk[378]" -type "float2" -0.43216458 -0.83438516 ;
+	setAttr ".uvtk[379]" -type "float2" -0.34353325 -0.83539581 ;
+	setAttr ".uvtk[380]" -type "float2" 0.15618879 -0.46467948 ;
+	setAttr ".uvtk[381]" -type "float2" 0.17899698 -0.4461422 ;
+	setAttr ".uvtk[382]" -type "float2" 0.20195925 -0.42059124 ;
+	setAttr ".uvtk[383]" -type "float2" 0.0049937591 -0.69531918 ;
+	setAttr ".uvtk[384]" -type "float2" 0.081284903 -0.62862897 ;
+createNode polyMapCut -n "polyMapCut4";
+	rename -uid "D616916C-4CEB-4C81-62F1-20BCD6388186";
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 5 "e[240:241]" "e[243:245]" "e[247:251]" "e[253:255]" "e[257:259]";
+createNode polyMapSew -n "polyMapSew3";
+	rename -uid "40DC9F10-4939-4DDD-8C01-BF9B12347398";
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 2 "e[23]" "e[200:219]";
+createNode polyTweakUV -n "polyTweakUV3";
+	rename -uid "44F1310C-467F-C702-08E7-46B5B8F0B300";
+	setAttr ".uopa" yes;
+	setAttr -s 62 ".uvtk";
+	setAttr ".uvtk[56]" -type "float2" 0.37578967 0.33886337 ;
+	setAttr ".uvtk[57]" -type "float2" 0.36995634 0.39390206 ;
+	setAttr ".uvtk[58]" -type "float2" 0.37932155 0.25832635 ;
+	setAttr ".uvtk[59]" -type "float2" 0.39216939 0.21543676 ;
+	setAttr ".uvtk[60]" -type "float2" 0.25808632 0.49059677 ;
+	setAttr ".uvtk[61]" -type "float2" 0.38848248 0.29581472 ;
+	setAttr ".uvtk[62]" -type "float2" 0.40643761 0.29244503 ;
+	setAttr ".uvtk[63]" -type "float2" 0.42978027 0.1848015 ;
+	setAttr ".uvtk[64]" -type "float2" 0.45889971 0.25918919 ;
+	setAttr ".uvtk[65]" -type "float2" 0.48847219 0.16941909 ;
+	setAttr ".uvtk[66]" -type "float2" 0.52804065 0.24235266 ;
+	setAttr ".uvtk[67]" -type "float2" 0.56250042 0.17079507 ;
+	setAttr ".uvtk[68]" -type "float2" 0.49675778 0.2060107 ;
+	setAttr ".uvtk[69]" -type "float2" 0.6446178 0.18879505 ;
+	setAttr ".uvtk[70]" -type "float2" 0.72619343 0.61148632 ;
+	setAttr ".uvtk[71]" -type "float2" 0.79533458 0.59464908 ;
+	setAttr ".uvtk[72]" -type "float2" 0.73817056 0.51182616 ;
+	setAttr ".uvtk[73]" -type "float2" 0.66414261 0.51045012 ;
+	setAttr ".uvtk[74]" -type "float2" 0.84779644 0.56139386 ;
+	setAttr ".uvtk[75]" -type "float2" 0.79686248 0.49644369 ;
+	setAttr ".uvtk[76]" -type "float2" 0.51789212 0.5934664 ;
+	setAttr ".uvtk[77]" -type "float2" 0.58202469 0.49245012 ;
+	setAttr ".uvtk[78]" -type "float2" 0.87844443 0.51497483 ;
+	setAttr ".uvtk[79]" -type "float2" 0.83447349 0.46580821 ;
+	setAttr ".uvtk[80]" -type "float2" 0.88427764 0.4599368 ;
+	setAttr ".uvtk[81]" -type "float2" 0.84732115 0.42291892 ;
+	setAttr ".uvtk[82]" -type "float2" 0.7565636 0.30888054 ;
+	setAttr ".uvtk[83]" -type "float2" 0.83816004 0.38543028 ;
+	setAttr ".uvtk[171]" -type "float2" 0.16968805 0.57197535 ;
+	setAttr ".uvtk[172]" -type "float2" 0.036132336 0.45929271 ;
+	setAttr ".uvtk[173]" -type "float2" -0.0017714798 0.42454511 ;
+	setAttr ".uvtk[174]" -type "float2" 0.23197117 0.59540987 ;
+	setAttr ".uvtk[175]" -type "float2" 0.095056772 0.47444338 ;
+	setAttr ".uvtk[176]" -type "float2" 0.30741805 0.59702933 ;
+	setAttr ".uvtk[177]" -type "float2" 0.16923422 0.4685117 ;
+	setAttr ".uvtk[178]" -type "float2" 0.23736581 0.44173706 ;
+	setAttr ".uvtk[179]" -type "float2" 0.60537821 0.1731398 ;
+	setAttr ".uvtk[180]" -type "float2" 0.47175869 0.058866903 ;
+	setAttr ".uvtk[181]" -type "float2" 0.50966233 0.093615577 ;
+	setAttr ".uvtk[182]" -type "float2" 0.54309475 0.14970571 ;
+	setAttr ".uvtk[183]" -type "float2" 0.4128342 0.043716922 ;
+	setAttr ".uvtk[184]" -type "float2" 0.4676483 0.14808571 ;
+	setAttr ".uvtk[185]" -type "float2" 0.33865693 0.049648002 ;
+	setAttr ".uvtk[186]" -type "float2" 0.27052522 0.076423034 ;
+	setAttr ".uvtk[289]" -type "float2" 0.65470821 0.59951305 ;
+	setAttr ".uvtk[359]" -type "float2" 0.43830886 0.17364673 ;
+	setAttr ".uvtk[360]" -type "float2" 0.50003099 0.16144536 ;
+	setAttr ".uvtk[361]" -type "float2" 0.57595676 0.16678359 ;
+	setAttr ".uvtk[362]" -type "float2" 0.35190162 0.054312244 ;
+	setAttr ".uvtk[363]" -type "float2" 0.42398909 0.052245513 ;
+	setAttr ".uvtk[364]" -type "float2" 0.4797323 0.070425436 ;
+	setAttr ".uvtk[365]" -type "float2" 0.84697789 0.43695647 ;
+	setAttr ".uvtk[366]" -type "float2" 0.82980913 0.4790529 ;
+	setAttr ".uvtk[367]" -type "float2" 0.78833359 0.50759876 ;
+	setAttr ".uvtk[368]" -type "float2" 0.72661245 0.51979959 ;
+	setAttr ".uvtk[369]" -type "float2" 0.65068567 0.51446176 ;
+	setAttr ".uvtk[370]" -type "float2" 0.15598971 0.46384752 ;
+	setAttr ".uvtk[371]" -type "float2" 0.083901405 0.46591443 ;
+	setAttr ".uvtk[372]" -type "float2" 0.028158963 0.44773471 ;
+	setAttr ".uvtk[373]" -type "float2" 0.37966469 0.24428886 ;
+	setAttr ".uvtk[374]" -type "float2" 0.39683372 0.20219195 ;
+createNode polyMapCut -n "polyMapCut5";
+	rename -uid "840675A0-4239-02A7-F4DE-7D81955ABB60";
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 1 "e[23]";
+createNode polyTweakUV -n "polyTweakUV4";
+	rename -uid "F5E58648-410E-25D8-0B5E-378592CFD990";
+	setAttr ".uopa" yes;
+	setAttr -s 82 ".uvtk";
+	setAttr ".uvtk[0]" -type "float2" 0.0081660151 -0.0079876184 ;
+	setAttr ".uvtk[1]" -type "float2" 0.0080198348 -0.0099197626 ;
+	setAttr ".uvtk[2]" -type "float2" 0.011220276 -0.015140653 ;
+	setAttr ".uvtk[3]" -type "float2" 0.012963593 -0.013775945 ;
+	setAttr ".uvtk[4]" -type "float2" 0.0074514151 -0.011566877 ;
+	setAttr ".uvtk[5]" -type "float2" 0.010073125 -0.015843868 ;
+	setAttr ".uvtk[6]" -type "float2" 0.007894367 -0.0060367584 ;
+	setAttr ".uvtk[7]" -type "float2" 0.014855891 -0.011672378 ;
+	setAttr ".uvtk[8]" -type "float2" 0.0072498322 -0.0043286085 ;
+	setAttr ".uvtk[9]" -type "float2" 0.016708702 -0.0081207752 ;
+	setAttr ".uvtk[10]" -type "float2" 0.006274268 -0.002948761 ;
+	setAttr ".uvtk[11]" -type "float2" 0.017480955 -0.0033352375 ;
+	setAttr ".uvtk[12]" -type "float2" 0.0050513297 -0.0019836426 ;
+	setAttr ".uvtk[13]" -type "float2" 0.01621934 0.0024034977 ;
+	setAttr ".uvtk[14]" -type "float2" 0.0012697279 -0.011610329 ;
+	setAttr ".uvtk[15]" -type "float2" 0.00023013353 -0.0099753141 ;
+	setAttr ".uvtk[16]" -type "float2" -0.0026936531 -0.016901493 ;
+	setAttr ".uvtk[17]" -type "float2" 4.5537949e-05 -0.01761049 ;
+	setAttr ".uvtk[18]" -type "float2" -0.00044989586 -0.0081266165 ;
+	setAttr ".uvtk[19]" -type "float2" -0.006211102 -0.014984727 ;
+	setAttr ".uvtk[20]" -type "float2" 0.0025474131 -0.012795091 ;
+	setAttr ".uvtk[21]" -type "float2" 0.0022510886 -0.017802835 ;
+	setAttr ".uvtk[22]" -type "float2" -0.0006864965 -0.0063163638 ;
+	setAttr ".uvtk[23]" -type "float2" -0.0095033646 -0.011426687 ;
+	setAttr ".uvtk[24]" -type "float2" -0.00047650933 -0.0046395659 ;
+	setAttr ".uvtk[25]" -type "float2" -0.011613935 -0.0059428811 ;
+	setAttr ".uvtk[26]" -type "float2" 0.00014713407 -0.0032119155 ;
+	setAttr ".uvtk[27]" -type "float2" -0.011770338 -0.004606545 ;
+	setAttr ".uvtk[112]" -type "float2" 0.0065130591 -0.012754798 ;
+	setAttr ".uvtk[113]" -type "float2" 0.023926552 -0.33234739 ;
+	setAttr ".uvtk[114]" -type "float2" 0.0095252693 -0.01613462 ;
+	setAttr ".uvtk[115]" -type "float2" 0.0037223697 -0.0070821047 ;
+	setAttr ".uvtk[116]" -type "float2" 0.0053041279 -0.013397813 ;
+	setAttr ".uvtk[117]" -type "float2" 0.0060679615 -0.017393827 ;
+	setAttr ".uvtk[118]" -type "float2" 0.0039348602 -0.013400435 ;
+	setAttr ".uvtk[119]" -type "float2" 0.0042140484 -0.017714381 ;
+	setAttr ".uvtk[120]" -type "float2" 0.0028713942 -0.017801166 ;
+	setAttr ".uvtk[121]" -type "float2" 0.0036948174 -0.0015023947 ;
+	setAttr ".uvtk[122]" -type "float2" 0.0023389012 -0.0015584826 ;
+	setAttr ".uvtk[123]" -type "float2" 0.0011166483 -0.0021480918 ;
+	setAttr ".uvtk[124]" -type "float2" -0.0057431944 0.0083137155 ;
+	setAttr ".uvtk[125]" -type "float2" -0.011014104 0.0011926293 ;
+	setAttr ".uvtk[126]" -type "float2" 0.0034736171 0.01107806 ;
+	setAttr ".uvtk[127]" -type "float2" 0.011793457 0.0080326796 ;
+	setAttr ".uvtk[128]" -type "float2" 0.012818962 0.0071616173 ;
+	setAttr ".uvtk[249]" -type "float2" -0.10839241 -0.067106664 ;
+	setAttr ".uvtk[250]" -type "float2" -0.10492455 -0.071172245 ;
+	setAttr ".uvtk[251]" -type "float2" -0.0938242 -0.05819178 ;
+	setAttr ".uvtk[252]" -type "float2" -0.1003701 -0.073966987 ;
+	setAttr ".uvtk[253]" -type "float2" -0.11043424 -0.062168483 ;
+	setAttr ".uvtk[254]" -type "float2" -0.11085022 -0.05684102 ;
+	setAttr ".uvtk[255]" -type "float2" 0.036119279 -0.32088381 ;
+	setAttr ".uvtk[256]" -type "float2" -0.10959946 -0.051645938 ;
+	setAttr ".uvtk[257]" -type "float2" -0.084909432 -0.072760053 ;
+	setAttr ".uvtk[258]" -type "float2" -0.10680454 -0.047091488 ;
+	setAttr ".uvtk[259]" -type "float2" -0.080843739 -0.069292076 ;
+	setAttr ".uvtk[260]" -type "float2" -0.10273903 -0.043623749 ;
+	setAttr ".uvtk[261]" -type "float2" -0.078048877 -0.064737797 ;
+	setAttr ".uvtk[262]" -type "float2" -0.097800903 -0.041581813 ;
+	setAttr ".uvtk[263]" -type "float2" -0.076798201 -0.05954254 ;
+	setAttr ".uvtk[264]" -type "float2" -0.092473559 -0.041166011 ;
+	setAttr ".uvtk[265]" -type "float2" -0.077214122 -0.054215077 ;
+	setAttr ".uvtk[266]" -type "float2" -0.08727818 -0.042416576 ;
+	setAttr ".uvtk[267]" -type "float2" -0.079255931 -0.049276892 ;
+	setAttr ".uvtk[268]" -type "float2" -0.082723796 -0.045211498 ;
+	setAttr ".uvtk[328]" -type "float2" 0.0047464073 -0.017646432 ;
+	setAttr ".uvtk[329]" -type "float2" 0.0083001554 -0.016690969 ;
+	setAttr ".uvtk[330]" -type "float2" 0.016207993 -0.0093697309 ;
+	setAttr ".uvtk[331]" -type "float2" 0.017434582 -0.0046799183 ;
+	setAttr ".uvtk[332]" -type "float2" 0.016711287 0.0011512041 ;
+	setAttr ".uvtk[333]" -type "float2" 0.0048137307 0.010957837 ;
+	setAttr ".uvtk[334]" -type "float2" -0.0046180338 0.0090515018 ;
+	setAttr ".uvtk[335]" -type "float2" -0.01052019 0.0024442077 ;
+	setAttr ".uvtk[336]" -type "float2" -0.010178119 -0.010262549 ;
+	setAttr ".uvtk[337]" -type "float2" -0.0072413385 -0.014119208 ;
+	setAttr ".uvtk[338]" -type "float2" -0.0039332509 -0.016378224 ;
+	setAttr ".uvtk[339]" -type "float2" -0.0012727976 -0.017341554 ;
+	setAttr ".uvtk[340]" -type "float2" 0.00090789795 -0.017723501 ;
+	setAttr ".uvtk[341]" -type "float2" 0.011927664 -0.014634609 ;
+	setAttr ".uvtk[342]" -type "float2" 0.014009297 -0.012718201 ;
+	setAttr ".uvtk[375]" -type "float2" -0.11130285 0.24024773 ;
+	setAttr ".uvtk[376]" -type "float2" -0.1194528 0.22879982 ;
+createNode polyMapCut -n "polyMapCut6";
+	rename -uid "99FB6CF5-422E-BB3E-37F9-E4A29DF2FEFC";
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 1 "e[280:299]";
+createNode polyMapSew -n "polyMapSew4";
+	rename -uid "91197049-4ACC-7DF8-3A14-54819767B289";
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 1 "e[220:239]";
+createNode polyTweakUV -n "polyTweakUV5";
+	rename -uid "CD5DE5F5-41F3-ADD9-15BA-4D9842180DBE";
+	setAttr ".uopa" yes;
+	setAttr -s 82 ".uvtk";
+	setAttr ".uvtk[56]" -type "float2" 0.48765028 0.60041797 ;
+	setAttr ".uvtk[57]" -type "float2" 0.6015439 0.54086363 ;
+	setAttr ".uvtk[58]" -type "float2" 0.9424628 0.85090315 ;
+	setAttr ".uvtk[59]" -type "float2" 0.80407161 0.90454817 ;
+	setAttr ".uvtk[60]" -type "float2" 0.69145906 0.4490298 ;
+	setAttr ".uvtk[61]" -type "float2" 1.0525448 0.77781379 ;
+	setAttr ".uvtk[62]" -type "float2" 0.36092931 0.6218617 ;
+	setAttr ".uvtk[63]" -type "float2" 0.66801578 0.9189862 ;
+	setAttr ".uvtk[64]" -type "float2" 0.23378241 0.6030978 ;
+	setAttr ".uvtk[65]" -type "float2" 0.54761159 0.89280605 ;
+	setAttr ".uvtk[66]" -type "float2" 0.11865866 0.54596102 ;
+	setAttr ".uvtk[67]" -type "float2" 0.45464653 0.82856834 ;
+	setAttr ".uvtk[68]" -type "float2" 0.026824743 0.4560461 ;
+	setAttr ".uvtk[69]" -type "float2" 0.39821976 0.7325632 ;
+	setAttr ".uvtk[70]" -type "float2" 0.5945276 -0.12377077 ;
+	setAttr ".uvtk[71]" -type "float2" 0.47940218 -0.18090677 ;
+	setAttr ".uvtk[72]" -type "float2" 1.1082262 0.1152449 ;
+	setAttr ".uvtk[73]" -type "float2" 1.2011919 0.17948179 ;
+	setAttr ".uvtk[74]" -type "float2" 0.35225672 -0.19967115 ;
+	setAttr ".uvtk[75]" -type "float2" 0.98782289 0.089064211 ;
+	setAttr ".uvtk[76]" -type "float2" 0.68636084 -0.033855319 ;
+	setAttr ".uvtk[77]" -type "float2" 1.2576184 0.27548814 ;
+	setAttr ".uvtk[78]" -type "float2" 0.22553432 -0.17822683 ;
+	setAttr ".uvtk[79]" -type "float2" 0.85176563 0.10350296 ;
+	setAttr ".uvtk[80]" -type "float2" 0.11164248 -0.11867309 ;
+	setAttr ".uvtk[81]" -type "float2" 0.71337605 0.1571475 ;
+	setAttr ".uvtk[82]" -type "float2" 0.021727055 -0.026839018 ;
+	setAttr ".uvtk[83]" -type "float2" 0.60329366 0.23023722 ;
+	setAttr ".uvtk[171]" -type "float2" 0.74859494 0.33390498 ;
+	setAttr ".uvtk[172]" -type "float2" 1.1731576 0.65032458 ;
+	setAttr ".uvtk[173]" -type "float2" 1.0696414 0.76330364 ;
+	setAttr ".uvtk[174]" -type "float2" 0.76735973 0.20675901 ;
+	setAttr ".uvtk[175]" -type "float2" 1.2428806 0.5230242 ;
+	setAttr ".uvtk[176]" -type "float2" 0.74591506 0.080037385 ;
+	setAttr ".uvtk[177]" -type "float2" 1.2719834 0.39386421 ;
+	setAttr ".uvtk[178]" -type "float2" 1.266135 0.29623091 ;
+	setAttr ".uvtk[179]" -type "float2" -0.035409361 0.088285476 ;
+	setAttr ".uvtk[180]" -type "float2" 0.48268032 0.35772634 ;
+	setAttr ".uvtk[181]" -type "float2" 0.58619761 0.2447468 ;
+	setAttr ".uvtk[182]" -type "float2" -0.054173589 0.21543166 ;
+	setAttr ".uvtk[183]" -type "float2" 0.41295809 0.48502636 ;
+	setAttr ".uvtk[184]" -type "float2" -0.032729477 0.34215301 ;
+	setAttr ".uvtk[185]" -type "float2" 0.38385469 0.61418623 ;
+	setAttr ".uvtk[186]" -type "float2" 0.38970304 0.71181989 ;
+	setAttr ".uvtk[289]" -type "float2" 0.35659325 0.21109542 ;
+	setAttr ".uvtk[290]" -type "float2" 0.836061 1.3328857 ;
+	setAttr ".uvtk[339]" -type "float2" 0.64622861 0.91368389 ;
+	setAttr ".uvtk[340]" -type "float2" 0.52852833 0.88102996 ;
+	setAttr ".uvtk[341]" -type "float2" 0.44013706 0.81147259 ;
+	setAttr ".uvtk[342]" -type "float2" 0.38216496 0.59182632 ;
+	setAttr ".uvtk[343]" -type "float2" 0.41826051 0.46323907 ;
+	setAttr ".uvtk[344]" -type "float2" 0.49445617 0.33864349 ;
+	setAttr ".uvtk[345]" -type "float2" 0.73411918 0.14863089 ;
+	setAttr ".uvtk[346]" -type "float2" 0.8741256 0.10181323 ;
+	setAttr ".uvtk[347]" -type "float2" 1.0096104 0.094366759 ;
+	setAttr ".uvtk[348]" -type "float2" 1.1273085 0.12702039 ;
+	setAttr ".uvtk[349]" -type "float2" 1.2157021 0.19657841 ;
+	setAttr ".uvtk[350]" -type "float2" 1.2736732 0.41622388 ;
+	setAttr ".uvtk[351]" -type "float2" 1.237578 0.54481232 ;
+	setAttr ".uvtk[352]" -type "float2" 1.1613822 0.66940653 ;
+	setAttr ".uvtk[353]" -type "float2" 0.92171979 0.8594197 ;
+	setAttr ".uvtk[354]" -type "float2" 0.7817114 0.90623796 ;
+	setAttr ".uvtk[357]" -type "float2" 0.69311607 1.1635188 ;
+	setAttr ".uvtk[358]" -type "float2" 0.60950917 0.9582783 ;
+	setAttr ".uvtk[359]" -type "float2" 0.5934155 0.73724127 ;
+	setAttr ".uvtk[360]" -type "float2" 0.64641464 0.52204865 ;
+	setAttr ".uvtk[361]" -type "float2" 0.76331526 0.33377004 ;
+	setAttr ".uvtk[362]" -type "float2" 0.93268049 0.19082668 ;
+	setAttr ".uvtk[363]" -type "float2" 1.1379241 0.10721844 ;
+	setAttr ".uvtk[364]" -type "float2" 1.3589587 0.091125131 ;
+	setAttr ".uvtk[365]" -type "float2" 1.5741512 0.14412418 ;
+	setAttr ".uvtk[366]" -type "float2" 1.7624328 0.26102725 ;
+	setAttr ".uvtk[367]" -type "float2" 1.9053717 0.43038717 ;
+	setAttr ".uvtk[368]" -type "float2" 1.9889827 0.63563704 ;
+	setAttr ".uvtk[369]" -type "float2" 2.0050745 0.85666853 ;
+	setAttr ".uvtk[370]" -type "float2" 1.9520774 1.0718583 ;
+	setAttr ".uvtk[371]" -type "float2" 1.8351722 1.2601439 ;
+	setAttr ".uvtk[372]" -type "float2" 1.6658145 1.4030811 ;
+	setAttr ".uvtk[373]" -type "float2" 1.4605654 1.4866925 ;
+	setAttr ".uvtk[374]" -type "float2" 1.2395324 1.502785 ;
+	setAttr ".uvtk[375]" -type "float2" 1.0243373 1.4497854 ;
+createNode polyMapSew -n "polyMapSew5";
+	rename -uid "3094FBA5-45DD-6B03-D381-58B2BA32DF4D";
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 3 "e[146]" "e[152]" "e[156]";
+createNode polyTweakUV -n "polyTweakUV6";
+	rename -uid "DC16ABE0-48FD-FACB-E901-218196BC7B1D";
+	setAttr ".uopa" yes;
+	setAttr -s 43 ".uvtk";
+	setAttr ".uvtk[28]" -type "float2" 0.030492941 0.0408535 ;
+	setAttr ".uvtk[29]" -type "float2" 0.032939523 0.040881813 ;
+	setAttr ".uvtk[30]" -type "float2" 0.032677203 0.058713555 ;
+	setAttr ".uvtk[31]" -type "float2" 0.030230621 0.058685184 ;
+	setAttr ".uvtk[32]" -type "float2" 0.036264569 0.040910184 ;
+	setAttr ".uvtk[33]" -type "float2" 0.036002249 0.058741868 ;
+	setAttr ".uvtk[34]" -type "float2" 0.028508166 0.040825188 ;
+	setAttr ".uvtk[35]" -type "float2" 0.028245905 0.058656931 ;
+	setAttr ".uvtk[36]" -type "float2" 0.02652351 0.040796816 ;
+	setAttr ".uvtk[37]" -type "float2" 0.02626119 0.058628559 ;
+	setAttr ".uvtk[38]" -type "float2" 0.024076859 0.040768504 ;
+	setAttr ".uvtk[39]" -type "float2" 0.023814538 0.058600187 ;
+	setAttr ".uvtk[40]" -type "float2" 0.051281661 0.040740132 ;
+	setAttr ".uvtk[41]" -type "float2" 0.051019281 0.058571875 ;
+	setAttr ".uvtk[42]" -type "float2" 0.011971992 0.040485203 ;
+	setAttr ".uvtk[43]" -type "float2" 0.014418643 0.040513515 ;
+	setAttr ".uvtk[44]" -type "float2" 0.014156263 0.058345199 ;
+	setAttr ".uvtk[45]" -type "float2" 0.011709731 0.058316886 ;
+	setAttr ".uvtk[46]" -type "float2" 0.016403358 0.040541887 ;
+	setAttr ".uvtk[47]" -type "float2" 0.016141038 0.05837357 ;
+	setAttr ".uvtk[48]" -type "float2" -0.0067731328 0.018343329 ;
+	setAttr ".uvtk[49]" -type "float2" -0.0070354529 0.08040224 ;
+	setAttr ".uvtk[50]" -type "float2" 0.018388193 0.040570199 ;
+	setAttr ".uvtk[51]" -type "float2" 0.018125873 0.058401883 ;
+	setAttr ".uvtk[52]" -type "float2" 0.020834785 0.040598512 ;
+	setAttr ".uvtk[53]" -type "float2" 0.020572465 0.058430254 ;
+	setAttr ".uvtk[54]" -type "float2" 0.048554391 0.040626824 ;
+	setAttr ".uvtk[55]" -type "float2" 0.048292071 0.058458567 ;
+	setAttr ".uvtk[269]" -type "float2" -0.066954046 -0.0038834885 ;
+	setAttr ".uvtk[270]" -type "float2" -0.055994488 -0.0038551167 ;
+	setAttr ".uvtk[271]" -type "float2" -0.056256808 0.10243082 ;
+	setAttr ".uvtk[272]" -type "float2" -0.067216367 0.10240251 ;
+	setAttr ".uvtk[273]" -type "float2" -0.044573635 -0.0038268641 ;
+	setAttr ".uvtk[274]" -type "float2" -0.044835955 0.10245919 ;
+	setAttr ".uvtk[275]" -type "float2" -0.033152431 -0.0037984923 ;
+	setAttr ".uvtk[276]" -type "float2" -0.033414751 0.1024875 ;
+	setAttr ".uvtk[277]" -type "float2" 0.075395435 0.040655196 ;
+	setAttr ".uvtk[278]" -type "float2" 0.075133115 0.058486879 ;
+	setAttr ".uvtk[279]" -type "float2" 0.07738021 0.040683508 ;
+	setAttr ".uvtk[280]" -type "float2" 0.07711789 0.058515191 ;
+	setAttr ".uvtk[281]" -type "float2" 0.079364985 0.04071182 ;
+	setAttr ".uvtk[282]" -type "float2" 0.079102725 0.058543563 ;
+createNode polyMapSew -n "polyMapSew6";
+	rename -uid "E19E1710-4036-7C56-04C7-C8B813C9496E";
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 2 "e[101]" "e[121]";
+createNode polyTweakUV -n "polyTweakUV7";
+	rename -uid "5ECC58E0-4114-3093-3EFF-9DAFE7DD8701";
+	setAttr ".uopa" yes;
+	setAttr -s 81 ".uvtk";
+	setAttr ".uvtk[28]" -type "float2" -0.093129866 0.067286856 ;
+	setAttr ".uvtk[29]" -type "float2" -0.021148127 0.053622253 ;
+	setAttr ".uvtk[30]" -type "float2" -0.0026072096 0.083257206 ;
+	setAttr ".uvtk[31]" -type "float2" -0.092793755 0.074866541 ;
+	setAttr ".uvtk[32]" -type "float2" -0.015288813 0.055289157 ;
+	setAttr ".uvtk[33]" -type "float2" 0.003251994 0.081545956 ;
+	setAttr ".uvtk[34]" -type "float2" -0.093948416 0.067323215 ;
+	setAttr ".uvtk[35]" -type "float2" -0.093612365 0.074902721 ;
+	setAttr ".uvtk[36]" -type "float2" -0.094767086 0.067359515 ;
+	setAttr ".uvtk[37]" -type "float2" -0.094430976 0.07493908 ;
+	setAttr ".uvtk[38]" -type "float2" -0.095585756 0.067395814 ;
+	setAttr ".uvtk[39]" -type "float2" -0.095249645 0.074975438 ;
+	setAttr ".uvtk[40]" -type "float2" -0.096404426 0.067432113 ;
+	setAttr ".uvtk[41]" -type "float2" -0.096068375 0.075011738 ;
+	setAttr ".uvtk[42]" -type "float2" -0.10377233 0.067758806 ;
+	setAttr ".uvtk[43]" -type "float2" -0.10295378 0.067722447 ;
+	setAttr ".uvtk[44]" -type "float2" -0.10261761 0.075302131 ;
+	setAttr ".uvtk[45]" -type "float2" -0.1034364 0.075338371 ;
+	setAttr ".uvtk[46]" -type "float2" -0.10213505 0.067686148 ;
+	setAttr ".uvtk[47]" -type "float2" -0.10179894 0.075265832 ;
+	setAttr ".uvtk[48]" -type "float2" -0.10459106 0.067795105 ;
+	setAttr ".uvtk[49]" -type "float2" -0.10425495 0.07537467 ;
+	setAttr ".uvtk[50]" -type "float2" -0.1013165 0.067649908 ;
+	setAttr ".uvtk[51]" -type "float2" -0.10098039 0.075229473 ;
+	setAttr ".uvtk[52]" -type "float2" -0.10049777 0.067613609 ;
+	setAttr ".uvtk[53]" -type "float2" -0.10016166 0.075193174 ;
+	setAttr ".uvtk[54]" -type "float2" -0.099679105 0.06757731 ;
+	setAttr ".uvtk[55]" -type "float2" -0.099343054 0.075156875 ;
+	setAttr ".uvtk[129]" -type "float2" 0.040690195 0.033421345 ;
+	setAttr ".uvtk[130]" -type "float2" 0.066101618 0.0072707646 ;
+	setAttr ".uvtk[131]" -type "float2" 0.033853184 0.024289027 ;
+	setAttr ".uvtk[132]" -type "float2" 0.030172426 0.013491042 ;
+	setAttr ".uvtk[133]" -type "float2" 0.072322197 0.0432005 ;
+	setAttr ".uvtk[134]" -type "float2" 0.030008812 0.0020838492 ;
+	setAttr ".uvtk[135]" -type "float2" 0.083120532 0.03952039 ;
+	setAttr ".uvtk[136]" -type "float2" 0.033378076 -0.0088158138 ;
+	setAttr ".uvtk[137]" -type "float2" 0.092252739 0.032682665 ;
+	setAttr ".uvtk[138]" -type "float2" 0.039951216 -0.018140003 ;
+	setAttr ".uvtk[139]" -type "float2" 0.098825343 0.023357764 ;
+	setAttr ".uvtk[140]" -type "float2" 0.049083296 -0.02497761 ;
+	setAttr ".uvtk[141]" -type "float2" 0.10219432 0.012457617 ;
+	setAttr ".uvtk[142]" -type "float2" 0.059881758 -0.028657898 ;
+	setAttr ".uvtk[143]" -type "float2" 0.10203064 0.0010503642 ;
+	setAttr ".uvtk[144]" -type "float2" 0.071288712 -0.028822109 ;
+	setAttr ".uvtk[145]" -type "float2" 0.098350234 -0.0097477324 ;
+	setAttr ".uvtk[146]" -type "float2" 0.082188256 -0.02545248 ;
+	setAttr ".uvtk[147]" -type "float2" 0.091512926 -0.018879876 ;
+	setAttr ".uvtk[148]" -type "float2" 0.077440627 0.098271966 ;
+	setAttr ".uvtk[149]" -type "float2" 0.10289747 0.12439948 ;
+	setAttr ".uvtk[150]" -type "float2" 0.070613034 0.10741723 ;
+	setAttr ".uvtk[151]" -type "float2" 0.10907269 0.088446565 ;
+	setAttr ".uvtk[152]" -type "float2" 0.066945203 0.11822451 ;
+	setAttr ".uvtk[153]" -type "float2" 0.11988027 0.09211386 ;
+	setAttr ".uvtk[154]" -type "float2" 0.066796787 0.12963659 ;
+	setAttr ".uvtk[155]" -type "float2" 0.12902552 0.098942161 ;
+	setAttr ".uvtk[156]" -type "float2" 0.070182033 0.14053622 ;
+	setAttr ".uvtk[157]" -type "float2" 0.1356132 0.10826207 ;
+	setAttr ".uvtk[158]" -type "float2" 0.076770313 0.14985558 ;
+	setAttr ".uvtk[159]" -type "float2" 0.13899821 0.11916233 ;
+	setAttr ".uvtk[160]" -type "float2" 0.085915156 0.15668377 ;
+	setAttr ".uvtk[161]" -type "float2" 0.13884968 0.13057441 ;
+	setAttr ".uvtk[162]" -type "float2" 0.096723028 0.16035125 ;
+	setAttr ".uvtk[163]" -type "float2" 0.1351822 0.14138195 ;
+	setAttr ".uvtk[164]" -type "float2" 0.10813487 0.16050032 ;
+	setAttr ".uvtk[165]" -type "float2" 0.12835425 0.15052691 ;
+	setAttr ".uvtk[166]" -type "float2" 0.11903448 0.15711471 ;
+	setAttr ".uvtk[265]" -type "float2" -0.1078658 0.067940302 ;
+	setAttr ".uvtk[266]" -type "float2" -0.10704713 0.067904003 ;
+	setAttr ".uvtk[267]" -type "float2" -0.10671102 0.075483628 ;
+	setAttr ".uvtk[268]" -type "float2" -0.10752975 0.075519927 ;
+	setAttr ".uvtk[269]" -type "float2" -0.10622846 0.067867704 ;
+	setAttr ".uvtk[270]" -type "float2" -0.10589241 0.075447328 ;
+	setAttr ".uvtk[271]" -type "float2" -0.10540973 0.067831405 ;
+	setAttr ".uvtk[272]" -type "float2" -0.10507368 0.075411029 ;
+	setAttr ".uvtk[273]" -type "float2" -0.098860376 0.067540951 ;
+	setAttr ".uvtk[274]" -type "float2" -0.098524444 0.075120635 ;
+	setAttr ".uvtk[275]" -type "float2" -0.098041765 0.067504711 ;
+	setAttr ".uvtk[276]" -type "float2" -0.097705595 0.075084276 ;
+	setAttr ".uvtk[277]" -type "float2" -0.097223036 0.067468472 ;
+	setAttr ".uvtk[278]" -type "float2" -0.096886985 0.075047977 ;
+createNode polyMapCut -n "polyMapCut7";
+	rename -uid "C5F46A0C-4CDF-087A-570E-6C9216545DCD";
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 1 "e[420:439]";
+createNode polyMapSew -n "polyMapSew7";
+	rename -uid "1D59B27E-4F98-9B3D-69D2-8EB8C97FE096";
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 1 "e[400:419]";
+createNode polyTweakUV -n "polyTweakUV8";
+	rename -uid "95B7673C-4D84-9AD6-7468-5990C5DE1013";
+	setAttr ".uopa" yes;
+	setAttr -s 41 ".uvtk";
+	setAttr ".uvtk[204]" -type "float2" 0.53485674 -0.14821395 ;
+	setAttr ".uvtk[205]" -type "float2" 0.55469584 -0.13479236 ;
+	setAttr ".uvtk[206]" -type "float2" 0.58758259 -0.11301979 ;
+	setAttr ".uvtk[207]" -type "float2" 0.63029736 -0.085027389 ;
+	setAttr ".uvtk[208]" -type "float2" 0.6786595 -0.053555332 ;
+	setAttr ".uvtk[209]" -type "float2" 0.72793412 -0.021684527 ;
+	setAttr ".uvtk[210]" -type "float2" 0.77329874 0.0074656308 ;
+	setAttr ".uvtk[211]" -type "float2" 0.81031227 0.031041503 ;
+	setAttr ".uvtk[212]" -type "float2" 0.83535171 0.046735413 ;
+	setAttr ".uvtk[213]" -type "float2" 0.8459658 0.053010955 ;
+	setAttr ".uvtk[214]" -type "float2" 0.84111583 0.049254157 ;
+	setAttr ".uvtk[215]" -type "float2" 0.82127666 0.035832562 ;
+	setAttr ".uvtk[216]" -type "float2" 0.78839004 0.01406002 ;
+	setAttr ".uvtk[217]" -type "float2" 0.74567503 -0.013932556 ;
+	setAttr ".uvtk[218]" -type "float2" 0.69731325 -0.045404337 ;
+	setAttr ".uvtk[219]" -type "float2" 0.64803827 -0.077275328 ;
+	setAttr ".uvtk[220]" -type "float2" 0.60267365 -0.10642564 ;
+	setAttr ".uvtk[221]" -type "float2" 0.56566018 -0.13000137 ;
+	setAttr ".uvtk[222]" -type "float2" 0.54062086 -0.14569515 ;
+	setAttr ".uvtk[223]" -type "float2" 0.53000647 -0.15197104 ;
+	setAttr ".uvtk[224]" -type "float2" 0.69327623 -0.33304551 ;
+	setAttr ".uvtk[346]" -type "float2" 0.74859756 -0.30809125 ;
+	setAttr ".uvtk[347]" -type "float2" 0.79349756 -0.26726595 ;
+	setAttr ".uvtk[348]" -type "float2" 0.82358694 -0.21456027 ;
+	setAttr ".uvtk[349]" -type "float2" 0.83591568 -0.15513745 ;
+	setAttr ".uvtk[350]" -type "float2" 0.82927847 -0.094813518 ;
+	setAttr ".uvtk[351]" -type "float2" 0.8043251 -0.039493047 ;
+	setAttr ".uvtk[352]" -type "float2" 0.76349664 0.0054098666 ;
+	setAttr ".uvtk[353]" -type "float2" 0.71079355 0.035496928 ;
+	setAttr ".uvtk[354]" -type "float2" 0.65137058 0.047826029 ;
+	setAttr ".uvtk[355]" -type "float2" 0.59104633 0.041188814 ;
+	setAttr ".uvtk[356]" -type "float2" 0.53572631 0.01623562 ;
+	setAttr ".uvtk[357]" -type "float2" 0.49082369 -0.024591833 ;
+	setAttr ".uvtk[358]" -type "float2" 0.4607355 -0.077296905 ;
+	setAttr ".uvtk[359]" -type "float2" 0.44840682 -0.13671798 ;
+	setAttr ".uvtk[360]" -type "float2" 0.45504421 -0.19704422 ;
+	setAttr ".uvtk[361]" -type "float2" 0.47999758 -0.25236389 ;
+	setAttr ".uvtk[362]" -type "float2" 0.52082419 -0.29726544 ;
+	setAttr ".uvtk[363]" -type "float2" 0.57353032 -0.32735434 ;
+	setAttr ".uvtk[364]" -type "float2" 0.63295197 -0.3396827 ;
+createNode polyMapCut -n "polyMapCut8";
+	rename -uid "ACE81665-4ED0-E70B-9DC4-8D8057B5FF52";
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 1 "e[360:379]";
+createNode polyMapCut -n "polyMapCut9";
+	rename -uid "5531FD4E-4386-44F2-309E-32B33A051998";
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 1 "e[60:79]";
+createNode polyMapSew -n "polyMapSew8";
+	rename -uid "ADFAFB9C-4C45-D5A3-1DFB-99B02F717116";
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 1 "e[20:39]";
+createNode polyMapSew -n "polyMapSew9";
+	rename -uid "BBDA7847-413C-01E5-C419-71AA2849CB90";
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 1 "e[320:339]";
+createNode polyTweakUV -n "polyTweakUV9";
+	rename -uid "FE9FCA1A-4324-7F12-9B84-4C837272CA10";
+	setAttr ".uopa" yes;
+	setAttr -s 363 ".uvtk";
+	setAttr ".uvtk[0:249]" -type "float2" 0.0053768456 -0.20246625 -0.074288279
+		 -0.23169637 -0.19044322 -0.18478012 -0.14347735 -0.21304753 -0.13573633 -0.25613537
+		 -0.22951394 -0.1642912 0.096933454 -0.17738134 -0.082848996 -0.2479198 0.1883909
+		 -0.16552317 -0.0068917274 -0.27889049 0.26913595 -0.16923797 0.078533262 -0.29037806
+		 0.32856295 -0.18814737 0.16205448 -0.26591924 -0.16591571 -0.29533824 -0.11086456
+		 -0.30906162 -0.29624811 -0.10107404 -0.31006125 -0.11824942 -0.034535527 -0.32395706
+		 -0.26522848 -0.069760382 -0.19812299 -0.28677392 -0.31228787 -0.12743896 0.055811435
+		 -0.33305052 -0.20966086 -0.027996659 0.15104209 -0.3315846 -0.12577373 0.01146096
+		 0.23980138 -0.31717864 -0.014323145 0.031011641 -0.79964542 -0.83925045 -0.80417752
+		 -0.83924568 -0.80422199 -0.8812058 -0.79968989 -0.88121063 -0.80870986 -0.83924085
+		 -0.80875427 -0.88120103 -0.7951135 -0.83925527 -0.79515791 -0.88121539 -0.79058152
+		 -0.83926004 -0.79062599 -0.88122022 -0.78604943 -0.83926487 -0.78609389 -0.88122505
+		 -0.78151733 -0.83926964 -0.78156167 -0.88122988 -0.7407288 -0.83931291 -0.74526083
+		 -0.83930802 -0.7453053 -0.88126826 -0.7407732 -0.88127303 -0.74979287 -0.83930326
+		 -0.74983734 -0.88126349 -0.73619652 -0.83931768 -0.73624092 -0.88127786 -0.75432485
+		 -0.83929849 -0.75436932 -0.88125861 -0.75885695 -0.83929366 -0.75890142 -0.88125384
+		 -0.76338905 -0.83928883 -0.76343352 -0.88124901 -0.73198587 -0.9902395 -0.80588365
+		 -0.99649137 -0.81682664 -1.043278933 -0.72793531 -1.038118839 -0.87809592 -0.97960186
+		 -0.88903892 -1.026389599 -0.66363788 -0.96145809 -0.64498985 -1.0057420731 -0.60752797
+		 -0.91296446 -0.5761084 -0.94931877 -0.56915063 -0.8495056 -0.52803451 -0.87437117
+		 -0.55226088 -0.77729344 -0.50547326 -0.78823662 -1.0081919432 -0.67065644 -0.9698137
+		 -0.6071974 -1.0012335777 -0.57084322 -1.049307942 -0.64579058 -0.91370469 -0.55870402
+		 -0.93235266 -0.51441991 -1.025081158 -0.74286866 -1.071868777 -0.73192573 -0.84535581
+		 -0.52992243 -0.84940624 -0.48204318 -0.77145892 -0.52367079 -0.76051593 -0.47688317
+		 -0.69924653 -0.54056048 -0.68830335 -0.49377283 0.25629634 0.57225883 0.20317736
+		 0.65961742 -0.27817959 0.3909494 -0.30413306 0.34830618 0.15416992 0.72393668 -0.25495994
+		 0.4198744 0.3034631 0.46729907 -0.33194226 0.2809729 0.33319378 0.3559736 -0.34809276
+		 0.18626548 0.34048229 0.25012279 -0.333175 0.073064923 0.32349604 0.16250953 -0.26815844
+		 -0.042566478 0.020340614 0.68221778 0.0085260198 0.59669352 -0.060386553 0.44517526
+		 -0.11001651 0.45716983 0.0073053874 0.49067107 0.0079537928 0.41735494 0.03744857
+		 0.74140179 -0.14794506 0.46172431 0.022473447 0.37631553 0.087210417 0.36224484 0.055671401
+		 0.26608652 0.15726726 0.27238363 0.10512221 0.17336339 0.19323277 0.14563785 -0.17812183
+		 -0.27174848 -0.26216605 -0.149984 -0.013314962 -0.056784511 -0.20260508 -0.27950391
+		 -0.28745204 -0.14052925 -0.20954318 -0.28271696 -0.30449945 -0.13389757 0.35796154
+		 -0.21887195 0.35175622 -0.25549141 0.31028181 -0.29049936 0.11034352 0.0041419268
+		 0.20301826 -0.082263052 0.21717112 -0.19114113 -0.79986572 -0.83785003 -0.80642766
+		 -0.82493597 -0.79619634 -0.83519018 -0.79352832 -0.83152682 -0.81301868 -0.83783549
+		 -0.79212302 -0.82721806 -0.81668228 -0.83516765 -0.79211783 -0.82268596 -0.81934196
+		 -0.83149803 -0.79351377 -0.81837422 -0.8207376 -0.82718617 -0.79617339 -0.81470466
+		 -0.82073224 -0.82265389 -0.79983705 -0.81203675 -0.81932694 -0.81834513 -0.80414557
+		 -0.81063128 -0.81665897 -0.81468159 -0.80867773 -0.81062627 -0.81298953 -0.81202191
+		 -0.79991305 -0.88261062 -0.8065024 -0.89551073 -0.79624939 -0.88527817 -0.81306607
+		 -0.88259727 -0.79358912 -0.88894725 -0.81673527 -0.88525736 -0.792193 -0.89325887
+		 -0.81940281 -0.88892132 -0.79219747 -0.89779103 -0.82080752 -0.8932302 -0.79360247
+		 -0.90209979 -0.82081187 -0.89776254 -0.79626983 -0.90576369 -0.81941563 -0.90207422
+		 -0.79993916 -0.9084239 -0.81675553 -0.90574336 -0.80425066 -0.9098202 -0.8130917
+		 -0.90841079 -0.80878282 -0.90981561 -0.94155473 -0.94122368 -0.97790873 -0.97264367
+		 -0.90296179 -1.020717859 -0.99004835 -0.88511455 -1.034332514 -0.90376246 -1.018829584
+		 -0.81676596 -1.066708803 -0.82081652 -1.072960615 -0.74691921 -0.63578761 -0.57893813
+		 -0.59943324 -0.54751849 -0.6743809 -0.49944431 -0.58729404 -0.63504761 -0.54300994
+		 -0.61639965 -0.55851269 -0.7033959 -0.51063335 -0.69934529 -0.50438154 -0.77324271
+		 -0.63045061 -0.31315529 -0.23164016 0.44034311 -0.20710784 0.45356905 -0.17978984
+		 0.46052337 -0.13761725 -0.1233615 0.03111453 -0.11359483 0.1578359 -0.0025759041
+		 -0.73264962 -0.084868506 -0.7315675 -0.084919937 -0.73052245 -0.084634453 -0.72961682
+		 -0.084040016 -0.72893912 -0.083194792 -0.7285558 -0.082181528 -0.72850436 -0.081099406
+		 -0.72878987 -0.080054358 -0.7293843 -0.07914868 -0.73022956 -0.078471005 -0.73124278
+		 -0.078087687 -0.7323249 -0.078036249 -0.73336995 -0.078321725 -0.73427564 -0.078916192
+		 -0.73495334 -0.079761386 -0.7353366 -0.080774665 -0.73538804 -0.081856787 -0.73510259
+		 -0.082901835 -0.73450816 -0.083807528 -0.7336629 -0.084485188 -0.72988403 -0.089027137
+		 -0.3329927 0.11534268 -0.718068 -0.83933687 -0.72260016 -0.8393321 -0.72264463 -0.88129222
+		 -0.71811247 -0.88129705 -0.7271322 -0.83932728 -0.72717667 -0.88128746 -0.73166436
+		 -0.83932245 -0.73170882 -0.88128263 -0.76792109 -0.83928406 -0.76796544 -0.88124424
+		 -0.77245319 -0.83927929 -0.77249765 -0.88123941 -0.77698523 -0.83927447 -0.77702969
+		 -0.88123465 -0.78867131 -0.76008117 -0.45107651 -1.15069699 0.11390088 0.76429951
+		 0.39028549 0.60952795 0.082402885 0.78107786 0.057845429 0.77382857 0.28428778 0.10487898
+		 0.22861338 0.086372599 0.16556598 0.11032693 -0.63221824 -0.99781239 -0.56641173
+		 -0.93782985 -0.52236301 -0.86044896 -0.51422852 -0.68474793 -0.55093986 -0.60362792
+		 -0.61092192 -0.53782201 -0.77550966 -0.47579151 -0.86400366 -0.48563826 -0.94512451
+		 -0.52234983 -1.010929585 -0.58233154 -1.054979563 -0.65971351 -1.063113809 -0.83541369
+		 -1.026402473 -0.9165346 -0.96642047 -0.98233956 -0.80183303 -1.044370651 -0.71333778
+		 -1.034523726 -0.34689033 -1.027252913 -0.28595293 -0.87766224 -0.27422297 -0.71655816;
+	setAttr ".uvtk[250:362]" -0.31285173 -0.55971384 -0.39805537 -0.42248586 -0.52149826
+		 -0.31830078 -0.6710912 -0.25736246 -0.83219343 -0.24563277 -0.98903775 -0.28426138
+		 -1.12626791 -0.36946684 -1.23044968 -0.4929058 -1.29138994 -0.64250332 -1.30311859
+		 -0.80360335 -1.26449132 -0.96044564 -1.17928433 -1.097678661 -1.055847168 -1.20185924
+		 -0.90625018 -1.26279998 -0.74514896 -1.27452898 -0.58830273 -1.23589993 -0.72765213
+		 -0.088020384 -0.72584069 -0.086373329 -0.72462678 -0.084246978 -0.72412938 -0.08184962
+		 -0.72439718 -0.079415917 -0.7254039 -0.077184081 -0.72705108 -0.075372517 -0.7291773
+		 -0.074158698 -0.73157465 -0.073661268 -0.73400837 -0.073929042 -0.73624021 -0.074935764
+		 -0.73805177 -0.076582909 -0.73926562 -0.078709245 -0.73976302 -0.081106514 -0.73949528
+		 -0.083540305 -0.73848855 -0.085772127 -0.73684144 -0.087583631 -0.73471504 -0.088797539
+		 -0.73231775 -0.08929491 0.33847994 0.66616452 0.27688998 0.70644784 0.20790145 0.72913539
+		 0.13507587 0.73267347 0.064707786 0.716784 0.00046790391 0.6822955 -0.052078992 0.63216281
+		 -0.090380728 0.56932604 -0.1128234 0.4959228 -0.11726701 0.41305107 -0.097596616
+		 0.32600129 -0.048166387 0.24007431 0.038129926 0.16716382 0.16309926 0.13126725 0.29782948
+		 0.1616904 0.39524704 0.24780257 0.44184053 0.35071987 0.44955194 0.44955081 0.42990822
+		 0.53660661 0.29093841 0.52276587 0.33886313 0.4173691 0.36641341 0.31040445 0.36880249
+		 0.21412483 0.34502643 0.14097783 0.29821342 0.10208879 0.23592384 0.10383019 0.168212
+		 0.14622431 0.10498895 0.22279699 0.053974524 0.32331336 0.019830141 0.43520427 0.003811311
+		 0.54563361 0.0022172555 0.64008671 0.010031179 0.71016628 0.024430141 0.7539686 0.045451105
+		 0.77273393 0.075194478 0.76787376 0.11599176 0.74035937 0.16870692 0.68987429 0.23009899
+		 0.6163379 -0.061986282 -0.083071947 -0.10078241 -0.11742139 -0.12964515 -0.15906465
+		 -0.14739488 -0.20672256 -0.15263137 -0.25650233 -0.14518715 -0.30680984 -0.12562147
+		 -0.35354778 -0.094822213 -0.39521834 -0.052687094 -0.4310576 0.0024063289 -0.45956597
+		 0.069557428 -0.47347865 0.14768566 -0.4652957 0.22966117 -0.42339441 0.29480046 -0.33674285
+		 0.30694008 -0.2213431 0.26125717 -0.12303239 0.18979461 -0.06499052 0.11508016 -0.040729821
+		 0.046503901 -0.040364742 0.062346101 -0.17374283 0.1522432 -0.14942533 0.23678102
+		 -0.14010006 0.30527171 -0.14779729 0.3478663 -0.17135769 0.35691035 -0.20649529 0.3300429
+		 -0.24612629 0.27097884 -0.28255841 0.1887524 -0.30981693 0.094517604 -0.32482699
+		 5.2332878e-05 -0.3275955 -0.084197104 -0.32093748 -0.14824636 -0.31125066 -0.18838517
+		 -0.30364376 -0.20605479 -0.29913568 -0.20425777 -0.29521468 -0.18495046 -0.28708217
+		 -0.1487713 -0.27060968 -0.094882011 -0.24358377 -0.023178518 -0.20853317;
+createNode script -n "uiConfigurationScriptNode";
+	rename -uid "1FEBCD4A-4C5E-645C-6710-E680AD60A638";
+	setAttr ".b" -type "string" (
+		"// Maya Mel UI Configuration File.\n//\n//  This script is machine generated.  Edit at your own risk.\n//\n//\n\nglobal string $gMainPane;\nif (`paneLayout -exists $gMainPane`) {\n\n\tglobal int $gUseScenePanelConfig;\n\tint    $useSceneConfig = $gUseScenePanelConfig;\n\tint    $nodeEditorPanelVisible = stringArrayContains(\"nodeEditorPanel1\", `getPanel -vis`);\n\tint    $nodeEditorWorkspaceControlOpen = (`workspaceControl -exists nodeEditorPanel1Window` && `workspaceControl -q -visible nodeEditorPanel1Window`);\n\tint    $menusOkayInPanels = `optionVar -q allowMenusInPanels`;\n\tint    $nVisPanes = `paneLayout -q -nvp $gMainPane`;\n\tint    $nPanes = 0;\n\tstring $editorName;\n\tstring $panelName;\n\tstring $itemFilterName;\n\tstring $panelConfig;\n\n\t//\n\t//  get current state of the UI\n\t//\n\tsceneUIReplacement -update $gMainPane;\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Top View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tmodelPanel -edit -l (localizedPanelLabel(\"Top View\")) -mbv $menusOkayInPanels  $panelName;\n"
+		+ "\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|top\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"smoothShaded\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 0\n            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 0\n            -activeComponentsXray 0\n            -displayTextures 0\n            -smoothWireframe 0\n            -lineWidth 1\n            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 32768\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n            -fogStart 0\n            -fogEnd 100\n            -fogDensity 0.1\n            -fogColor 0.5 0.5 0.5 1 \n"
+		+ "            -depthOfFieldPreview 1\n            -maxConstantTransparency 1\n            -rendererName \"vp2Renderer\" \n            -objectFilterShowInHUD 1\n            -isFiltered 0\n            -colorResolution 256 256 \n            -bumpResolution 512 512 \n            -textureCompression 0\n            -transparencyAlgorithm \"frontAndBackCull\" \n            -transpInShadows 0\n            -cullingOverride \"none\" \n            -lowQualityLighting 0\n            -maximumNumHardwareLights 1\n            -occlusionCulling 0\n            -shadingModel 0\n            -useBaseRenderer 0\n            -useReducedRenderer 0\n            -smallObjectCulling 0\n            -smallObjectThreshold -1 \n            -interactiveDisableShadows 0\n            -interactiveBackFaceCull 0\n            -sortTransparent 1\n            -controllers 1\n            -nurbsCurves 1\n            -nurbsSurfaces 1\n            -polymeshes 1\n            -subdivSurfaces 1\n            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n"
+		+ "            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 452\n            -height 455\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n"
+		+ "            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Side View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tmodelPanel -edit -l (localizedPanelLabel(\"Side View\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|side\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"smoothShaded\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 0\n            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 0\n            -activeComponentsXray 0\n            -displayTextures 0\n            -smoothWireframe 0\n            -lineWidth 1\n"
+		+ "            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 32768\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n            -fogStart 0\n            -fogEnd 100\n            -fogDensity 0.1\n            -fogColor 0.5 0.5 0.5 1 \n            -depthOfFieldPreview 1\n            -maxConstantTransparency 1\n            -rendererName \"vp2Renderer\" \n            -objectFilterShowInHUD 1\n            -isFiltered 0\n            -colorResolution 256 256 \n            -bumpResolution 512 512 \n            -textureCompression 0\n            -transparencyAlgorithm \"frontAndBackCull\" \n            -transpInShadows 0\n            -cullingOverride \"none\" \n            -lowQualityLighting 0\n            -maximumNumHardwareLights 1\n            -occlusionCulling 0\n            -shadingModel 0\n            -useBaseRenderer 0\n            -useReducedRenderer 0\n            -smallObjectCulling 0\n            -smallObjectThreshold -1 \n"
+		+ "            -interactiveDisableShadows 0\n            -interactiveBackFaceCull 0\n            -sortTransparent 1\n            -controllers 1\n            -nurbsCurves 1\n            -nurbsSurfaces 1\n            -polymeshes 1\n            -subdivSurfaces 1\n            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n"
+		+ "            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 451\n            -height 454\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Front View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tmodelPanel -edit -l (localizedPanelLabel(\"Front View\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|front\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"smoothShaded\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 0\n"
+		+ "            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 0\n            -activeComponentsXray 0\n            -displayTextures 0\n            -smoothWireframe 0\n            -lineWidth 1\n            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 32768\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n            -fogStart 0\n            -fogEnd 100\n            -fogDensity 0.1\n            -fogColor 0.5 0.5 0.5 1 \n            -depthOfFieldPreview 1\n            -maxConstantTransparency 1\n            -rendererName \"vp2Renderer\" \n            -objectFilterShowInHUD 1\n            -isFiltered 0\n            -colorResolution 256 256 \n            -bumpResolution 512 512 \n            -textureCompression 0\n"
+		+ "            -transparencyAlgorithm \"frontAndBackCull\" \n            -transpInShadows 0\n            -cullingOverride \"none\" \n            -lowQualityLighting 0\n            -maximumNumHardwareLights 1\n            -occlusionCulling 0\n            -shadingModel 0\n            -useBaseRenderer 0\n            -useReducedRenderer 0\n            -smallObjectCulling 0\n            -smallObjectThreshold -1 \n            -interactiveDisableShadows 0\n            -interactiveBackFaceCull 0\n            -sortTransparent 1\n            -controllers 1\n            -nurbsCurves 1\n            -nurbsSurfaces 1\n            -polymeshes 1\n            -subdivSurfaces 1\n            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n"
+		+ "            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 452\n            -height 454\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Persp View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n"
+		+ "\t\tmodelPanel -edit -l (localizedPanelLabel(\"Persp View\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|persp\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"smoothShaded\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 1\n            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 0\n            -activeComponentsXray 0\n            -displayTextures 0\n            -smoothWireframe 0\n            -lineWidth 1\n            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 32768\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n"
+		+ "            -fogStart 0\n            -fogEnd 100\n            -fogDensity 0.1\n            -fogColor 0.5 0.5 0.5 1 \n            -depthOfFieldPreview 1\n            -maxConstantTransparency 1\n            -rendererName \"vp2Renderer\" \n            -objectFilterShowInHUD 1\n            -isFiltered 0\n            -colorResolution 256 256 \n            -bumpResolution 512 512 \n            -textureCompression 0\n            -transparencyAlgorithm \"frontAndBackCull\" \n            -transpInShadows 0\n            -cullingOverride \"none\" \n            -lowQualityLighting 0\n            -maximumNumHardwareLights 1\n            -occlusionCulling 0\n            -shadingModel 0\n            -useBaseRenderer 0\n            -useReducedRenderer 0\n            -smallObjectCulling 0\n            -smallObjectThreshold -1 \n            -interactiveDisableShadows 0\n            -interactiveBackFaceCull 0\n            -sortTransparent 1\n            -controllers 1\n            -nurbsCurves 1\n            -nurbsSurfaces 1\n            -polymeshes 1\n            -subdivSurfaces 1\n"
+		+ "            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 911\n            -height 976\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n"
+		+ "        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"outlinerPanel\" (localizedPanelLabel(\"ToggledOutliner\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\toutlinerPanel -edit -l (localizedPanelLabel(\"ToggledOutliner\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        outlinerEditor -e \n            -docTag \"isolOutln_fromSeln\" \n            -showShapes 0\n            -showAssignedMaterials 0\n            -showTimeEditor 1\n            -showReferenceNodes 1\n            -showReferenceMembers 1\n            -showAttributes 0\n            -showConnected 0\n            -showAnimCurvesOnly 0\n            -showMuteInfo 0\n            -organizeByLayer 1\n            -organizeByClip 1\n            -showAnimLayerWeight 1\n            -autoExpandLayers 1\n"
+		+ "            -autoExpand 0\n            -showDagOnly 1\n            -showAssets 1\n            -showContainedOnly 1\n            -showPublishedAsConnected 0\n            -showParentContainers 0\n            -showContainerContents 1\n            -ignoreDagHierarchy 0\n            -expandConnections 0\n            -showUpstreamCurves 1\n            -showUnitlessCurves 1\n            -showCompounds 1\n            -showLeafs 1\n            -showNumericAttrsOnly 0\n            -highlightActive 1\n            -autoSelectNewObjects 0\n            -doNotSelectNewObjects 0\n            -dropIsParent 1\n            -transmitFilters 0\n            -setFilter \"defaultSetFilter\" \n            -showSetMembers 1\n            -allowMultiSelection 1\n            -alwaysToggleSelect 0\n            -directSelect 0\n            -isSet 0\n            -isSetMember 0\n            -showUfeItems 1\n            -displayMode \"DAG\" \n            -expandObjects 0\n            -setsIgnoreFilters 1\n            -containersIgnoreFilters 0\n            -editAttrName 0\n            -showAttrValues 0\n"
+		+ "            -highlightSecondary 0\n            -showUVAttrsOnly 0\n            -showTextureNodesOnly 0\n            -attrAlphaOrder \"default\" \n            -animLayerFilterOptions \"allAffecting\" \n            -sortOrder \"none\" \n            -longNames 0\n            -niceNames 1\n            -selectCommand \"print(\\\"\\\")\" \n            -showNamespace 1\n            -showPinIcons 0\n            -mapMotionTrails 0\n            -ignoreHiddenAttribute 0\n            -ignoreOutlinerColor 0\n            -renderFilterVisible 0\n            -renderFilterIndex 0\n            -selectionOrder \"chronological\" \n            -expandAttribute 0\n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"outlinerPanel\" (localizedPanelLabel(\"Outliner\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\toutlinerPanel -edit -l (localizedPanelLabel(\"Outliner\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        outlinerEditor -e \n"
+		+ "            -showShapes 0\n            -showAssignedMaterials 0\n            -showTimeEditor 1\n            -showReferenceNodes 0\n            -showReferenceMembers 0\n            -showAttributes 0\n            -showConnected 0\n            -showAnimCurvesOnly 0\n            -showMuteInfo 0\n            -organizeByLayer 1\n            -organizeByClip 1\n            -showAnimLayerWeight 1\n            -autoExpandLayers 1\n            -autoExpand 0\n            -showDagOnly 1\n            -showAssets 1\n            -showContainedOnly 1\n            -showPublishedAsConnected 0\n            -showParentContainers 0\n            -showContainerContents 1\n            -ignoreDagHierarchy 0\n            -expandConnections 0\n            -showUpstreamCurves 1\n            -showUnitlessCurves 1\n            -showCompounds 1\n            -showLeafs 1\n            -showNumericAttrsOnly 0\n            -highlightActive 1\n            -autoSelectNewObjects 0\n            -doNotSelectNewObjects 0\n            -dropIsParent 1\n            -transmitFilters 0\n"
+		+ "            -setFilter \"defaultSetFilter\" \n            -showSetMembers 1\n            -allowMultiSelection 1\n            -alwaysToggleSelect 0\n            -directSelect 0\n            -showUfeItems 1\n            -displayMode \"DAG\" \n            -expandObjects 0\n            -setsIgnoreFilters 1\n            -containersIgnoreFilters 0\n            -editAttrName 0\n            -showAttrValues 0\n            -highlightSecondary 0\n            -showUVAttrsOnly 0\n            -showTextureNodesOnly 0\n            -attrAlphaOrder \"default\" \n            -animLayerFilterOptions \"allAffecting\" \n            -sortOrder \"none\" \n            -longNames 0\n            -niceNames 1\n            -showNamespace 1\n            -showPinIcons 0\n            -mapMotionTrails 0\n            -ignoreHiddenAttribute 0\n            -ignoreOutlinerColor 0\n            -renderFilterVisible 0\n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"graphEditor\" (localizedPanelLabel(\"Graph Editor\")) `;\n"
+		+ "\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Graph Editor\")) -mbv $menusOkayInPanels  $panelName;\n\n\t\t\t$editorName = ($panelName+\"OutlineEd\");\n            outlinerEditor -e \n                -showShapes 1\n                -showAssignedMaterials 0\n                -showTimeEditor 1\n                -showReferenceNodes 0\n                -showReferenceMembers 0\n                -showAttributes 1\n                -showConnected 1\n                -showAnimCurvesOnly 1\n                -showMuteInfo 0\n                -organizeByLayer 1\n                -organizeByClip 1\n                -showAnimLayerWeight 1\n                -autoExpandLayers 1\n                -autoExpand 1\n                -showDagOnly 0\n                -showAssets 1\n                -showContainedOnly 0\n                -showPublishedAsConnected 0\n                -showParentContainers 0\n                -showContainerContents 0\n                -ignoreDagHierarchy 0\n                -expandConnections 1\n"
+		+ "                -showUpstreamCurves 1\n                -showUnitlessCurves 1\n                -showCompounds 0\n                -showLeafs 1\n                -showNumericAttrsOnly 1\n                -highlightActive 0\n                -autoSelectNewObjects 1\n                -doNotSelectNewObjects 0\n                -dropIsParent 1\n                -transmitFilters 1\n                -setFilter \"0\" \n                -showSetMembers 0\n                -allowMultiSelection 1\n                -alwaysToggleSelect 0\n                -directSelect 0\n                -showUfeItems 1\n                -displayMode \"DAG\" \n                -expandObjects 0\n                -setsIgnoreFilters 1\n                -containersIgnoreFilters 0\n                -editAttrName 0\n                -showAttrValues 0\n                -highlightSecondary 0\n                -showUVAttrsOnly 0\n                -showTextureNodesOnly 0\n                -attrAlphaOrder \"default\" \n                -animLayerFilterOptions \"allAffecting\" \n                -sortOrder \"none\" \n"
+		+ "                -longNames 0\n                -niceNames 1\n                -showNamespace 1\n                -showPinIcons 1\n                -mapMotionTrails 1\n                -ignoreHiddenAttribute 0\n                -ignoreOutlinerColor 0\n                -renderFilterVisible 0\n                $editorName;\n\n\t\t\t$editorName = ($panelName+\"GraphEd\");\n            animCurveEditor -e \n                -displayValues 0\n                -snapTime \"integer\" \n                -snapValue \"none\" \n                -showPlayRangeShades \"on\" \n                -lockPlayRangeShades \"off\" \n                -smoothness \"fine\" \n                -resultSamples 1\n                -resultScreenSamples 0\n                -resultUpdate \"delayed\" \n                -showUpstreamCurves 1\n                -showRowButtons 1\n                -tangentScale 1\n                -tangentLineThickness 1\n                -keyMinScale 1\n                -stackedCurvesMin -1\n                -stackedCurvesMax 1\n                -stackedCurvesSpace 0.2\n                -preSelectionHighlight 0\n"
+		+ "                -limitToSelectedCurves 0\n                -constrainDrag 0\n                -valueLinesToggle 0\n                -outliner \"graphEditor1OutlineEd\" \n                -highlightAffectedCurves 0\n                $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"dopeSheetPanel\" (localizedPanelLabel(\"Dope Sheet\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Dope Sheet\")) -mbv $menusOkayInPanels  $panelName;\n\n\t\t\t$editorName = ($panelName+\"OutlineEd\");\n            outlinerEditor -e \n                -showShapes 1\n                -showAssignedMaterials 0\n                -showTimeEditor 1\n                -showReferenceNodes 0\n                -showReferenceMembers 0\n                -showAttributes 1\n                -showConnected 1\n                -showAnimCurvesOnly 1\n                -showMuteInfo 0\n                -organizeByLayer 1\n                -organizeByClip 1\n"
+		+ "                -showAnimLayerWeight 1\n                -autoExpandLayers 1\n                -autoExpand 0\n                -showDagOnly 0\n                -showAssets 1\n                -showContainedOnly 0\n                -showPublishedAsConnected 0\n                -showParentContainers 0\n                -showContainerContents 0\n                -ignoreDagHierarchy 0\n                -expandConnections 1\n                -showUpstreamCurves 1\n                -showUnitlessCurves 0\n                -showCompounds 0\n                -showLeafs 1\n                -showNumericAttrsOnly 1\n                -highlightActive 0\n                -autoSelectNewObjects 0\n                -doNotSelectNewObjects 1\n                -dropIsParent 1\n                -transmitFilters 0\n                -setFilter \"0\" \n                -showSetMembers 1\n                -allowMultiSelection 1\n                -alwaysToggleSelect 0\n                -directSelect 0\n                -showUfeItems 1\n                -displayMode \"DAG\" \n                -expandObjects 0\n"
+		+ "                -setsIgnoreFilters 1\n                -containersIgnoreFilters 0\n                -editAttrName 0\n                -showAttrValues 0\n                -highlightSecondary 0\n                -showUVAttrsOnly 0\n                -showTextureNodesOnly 0\n                -attrAlphaOrder \"default\" \n                -animLayerFilterOptions \"allAffecting\" \n                -sortOrder \"none\" \n                -longNames 0\n                -niceNames 1\n                -showNamespace 1\n                -showPinIcons 0\n                -mapMotionTrails 1\n                -ignoreHiddenAttribute 0\n                -ignoreOutlinerColor 0\n                -renderFilterVisible 0\n                $editorName;\n\n\t\t\t$editorName = ($panelName+\"DopeSheetEd\");\n            dopeSheetEditor -e \n                -displayValues 0\n                -snapTime \"none\" \n                -snapValue \"none\" \n                -outliner \"dopeSheetPanel1OutlineEd\" \n                -hierarchyBelow 0\n                -selectionWindow 0 0 0 0 \n                $editorName;\n"
+		+ "\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"timeEditorPanel\" (localizedPanelLabel(\"Time Editor\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Time Editor\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"clipEditorPanel\" (localizedPanelLabel(\"Trax Editor\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Trax Editor\")) -mbv $menusOkayInPanels  $panelName;\n\n\t\t\t$editorName = clipEditorNameFromPanel($panelName);\n            clipEditor -e \n                -displayValues 0\n                -snapTime \"none\" \n                -snapValue \"none\" \n                -initialized 0\n                -manageSequencer 0 \n                $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n"
+		+ "\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"sequenceEditorPanel\" (localizedPanelLabel(\"Sequencer\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Sequencer\")) -mbv $menusOkayInPanels  $panelName;\n\n\t\t\t$editorName = sequenceEditorNameFromPanel($panelName);\n            cameraSequencer -e \n                -displayValues 0\n                -snapTime \"none\" \n                -snapValue \"none\" \n                -initialized 0\n                -showThumbnail 1\n                $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"hyperGraphPanel\" (localizedPanelLabel(\"Hypergraph Hierarchy\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Hypergraph Hierarchy\")) -mbv $menusOkayInPanels  $panelName;\n\n\t\t\t$editorName = ($panelName+\"HyperGraphEd\");\n            hyperGraph -e \n                -graphLayoutStyle \"hierarchicalLayout\" \n"
+		+ "                -orientation \"horiz\" \n                -mergeConnections 0\n                -zoom 1\n                -animateTransition 0\n                -showRelationships 1\n                -showShapes 0\n                -showDeformers 0\n                -showExpressions 0\n                -showConstraints 0\n                -showConnectionFromSelected 0\n                -showConnectionToSelected 0\n                -showConstraintLabels 0\n                -showUnderworld 0\n                -showInvisible 0\n                -showNamespace 1\n                -transitionFrames 1\n                -opaqueContainers 0\n                -freeform 0\n                -imagePosition 0 0 \n                -imageScale 1\n                -imageEnabled 0\n                -graphType \"DAG\" \n                -heatMapDisplay 0\n                -updateSelection 1\n                -updateNodeAdded 1\n                -useDrawOverrideColor 0\n                -limitGraphTraversal -1\n                -range 0 0 \n                -iconSize \"smallIcons\" \n                -showCachedConnections 0\n"
+		+ "                $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"hyperShadePanel\" (localizedPanelLabel(\"Hypershade\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Hypershade\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"visorPanel\" (localizedPanelLabel(\"Visor\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Visor\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"nodeEditorPanel\" (localizedPanelLabel(\"Node Editor\")) `;\n\tif ($nodeEditorPanelVisible || $nodeEditorWorkspaceControlOpen) {\n\t\tif (\"\" == $panelName) {\n\t\t\tif ($useSceneConfig) {\n\t\t\t\t$panelName = `scriptedPanel -unParent  -type \"nodeEditorPanel\" -l (localizedPanelLabel(\"Node Editor\")) -mbv $menusOkayInPanels `;\n"
+		+ "\n\t\t\t$editorName = ($panelName+\"NodeEditorEd\");\n            nodeEditor -e \n                -allAttributes 0\n                -allNodes 0\n                -autoSizeNodes 1\n                -consistentNameSize 1\n                -createNodeCommand \"nodeEdCreateNodeCommand\" \n                -connectNodeOnCreation 0\n                -connectOnDrop 0\n                -copyConnectionsOnPaste 0\n                -connectionStyle \"bezier\" \n                -defaultPinnedState 0\n                -additiveGraphingMode 0\n                -connectedGraphingMode 1\n                -settingsChangedCallback \"nodeEdSyncControls\" \n                -traversalDepthLimit -1\n                -keyPressCommand \"nodeEdKeyPressCommand\" \n                -nodeTitleMode \"name\" \n                -gridSnap 0\n                -gridVisibility 1\n                -crosshairOnEdgeDragging 0\n                -popupMenuScript \"nodeEdBuildPanelMenus\" \n                -showNamespace 1\n                -showShapes 1\n                -showSGShapes 0\n                -showTransforms 1\n"
+		+ "                -useAssets 1\n                -syncedSelection 1\n                -extendToShapes 1\n                -showUnitConversions 0\n                -editorMode \"default\" \n                -hasWatchpoint 0\n                $editorName;\n\t\t\t}\n\t\t} else {\n\t\t\t$label = `panel -q -label $panelName`;\n\t\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Node Editor\")) -mbv $menusOkayInPanels  $panelName;\n\n\t\t\t$editorName = ($panelName+\"NodeEditorEd\");\n            nodeEditor -e \n                -allAttributes 0\n                -allNodes 0\n                -autoSizeNodes 1\n                -consistentNameSize 1\n                -createNodeCommand \"nodeEdCreateNodeCommand\" \n                -connectNodeOnCreation 0\n                -connectOnDrop 0\n                -copyConnectionsOnPaste 0\n                -connectionStyle \"bezier\" \n                -defaultPinnedState 0\n                -additiveGraphingMode 0\n                -connectedGraphingMode 1\n                -settingsChangedCallback \"nodeEdSyncControls\" \n                -traversalDepthLimit -1\n"
+		+ "                -keyPressCommand \"nodeEdKeyPressCommand\" \n                -nodeTitleMode \"name\" \n                -gridSnap 0\n                -gridVisibility 1\n                -crosshairOnEdgeDragging 0\n                -popupMenuScript \"nodeEdBuildPanelMenus\" \n                -showNamespace 1\n                -showShapes 1\n                -showSGShapes 0\n                -showTransforms 1\n                -useAssets 1\n                -syncedSelection 1\n                -extendToShapes 1\n                -showUnitConversions 0\n                -editorMode \"default\" \n                -hasWatchpoint 0\n                $editorName;\n\t\t\tif (!$useSceneConfig) {\n\t\t\t\tpanel -e -l $label $panelName;\n\t\t\t}\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"createNodePanel\" (localizedPanelLabel(\"Create Node\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Create Node\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n"
+		+ "\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"polyTexturePlacementPanel\" (localizedPanelLabel(\"UV Editor\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"UV Editor\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"renderWindowPanel\" (localizedPanelLabel(\"Render View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Render View\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"shapePanel\" (localizedPanelLabel(\"Shape Editor\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tshapePanel -edit -l (localizedPanelLabel(\"Shape Editor\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n"
+		+ "\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"posePanel\" (localizedPanelLabel(\"Pose Editor\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tposePanel -edit -l (localizedPanelLabel(\"Pose Editor\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"dynRelEdPanel\" (localizedPanelLabel(\"Dynamic Relationships\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Dynamic Relationships\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"relationshipPanel\" (localizedPanelLabel(\"Relationship Editor\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Relationship Editor\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n"
+		+ "\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"referenceEditorPanel\" (localizedPanelLabel(\"Reference Editor\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Reference Editor\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"dynPaintScriptedPanelType\" (localizedPanelLabel(\"Paint Effects\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Paint Effects\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"scriptEditorPanel\" (localizedPanelLabel(\"Script Editor\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Script Editor\")) -mbv $menusOkayInPanels  $panelName;\n"
+		+ "\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"profilerPanel\" (localizedPanelLabel(\"Profiler Tool\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Profiler Tool\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"motionMakerEditorPanel\" (localizedPanelLabel(\"MotionMaker Editor\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"MotionMaker Editor\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"contentBrowserPanel\" (localizedPanelLabel(\"Content Browser\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Content Browser\")) -mbv $menusOkayInPanels  $panelName;\n"
+		+ "\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"Stereo\" (localizedPanelLabel(\"Stereo\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Stereo\")) -mbv $menusOkayInPanels  $panelName;\n{ string $editorName = ($panelName+\"Editor\");\n            stereoCameraView -e \n                -camera \"|persp\" \n                -useInteractiveMode 0\n                -displayLights \"default\" \n                -displayAppearance \"smoothShaded\" \n                -activeOnly 0\n                -ignorePanZoom 0\n                -wireframeOnShaded 0\n                -headsUpDisplay 1\n                -holdOuts 1\n                -selectionHiliteDisplay 1\n                -useDefaultMaterial 0\n                -bufferMode \"double\" \n                -twoSidedLighting 0\n                -backfaceCulling 0\n                -xray 0\n                -jointXray 0\n                -activeComponentsXray 0\n                -displayTextures 0\n"
+		+ "                -smoothWireframe 0\n                -lineWidth 1\n                -textureAnisotropic 0\n                -textureHilight 1\n                -textureSampling 2\n                -textureDisplay \"modulate\" \n                -textureMaxSize 32768\n                -fogging 0\n                -fogSource \"fragment\" \n                -fogMode \"linear\" \n                -fogStart 0\n                -fogEnd 100\n                -fogDensity 0.1\n                -fogColor 0.5 0.5 0.5 1 \n                -depthOfFieldPreview 1\n                -maxConstantTransparency 1\n                -objectFilterShowInHUD 1\n                -isFiltered 0\n                -colorResolution 4 4 \n                -bumpResolution 4 4 \n                -textureCompression 0\n                -transparencyAlgorithm \"frontAndBackCull\" \n                -transpInShadows 0\n                -cullingOverride \"none\" \n                -lowQualityLighting 0\n                -maximumNumHardwareLights 0\n                -occlusionCulling 0\n                -shadingModel 0\n"
+		+ "                -useBaseRenderer 0\n                -useReducedRenderer 0\n                -smallObjectCulling 0\n                -smallObjectThreshold -1 \n                -interactiveDisableShadows 0\n                -interactiveBackFaceCull 0\n                -sortTransparent 1\n                -controllers 1\n                -nurbsCurves 1\n                -nurbsSurfaces 1\n                -polymeshes 1\n                -subdivSurfaces 1\n                -planes 1\n                -lights 1\n                -cameras 1\n                -controlVertices 1\n                -hulls 1\n                -grid 1\n                -imagePlane 1\n                -joints 1\n                -ikHandles 1\n                -deformers 1\n                -dynamics 1\n                -particleInstancers 1\n                -fluids 1\n                -hairSystems 1\n                -follicles 1\n                -nCloths 1\n                -nParticles 1\n                -nRigids 1\n                -dynamicConstraints 1\n                -locators 1\n                -manipulators 1\n"
+		+ "                -pluginShapes 1\n                -dimensions 1\n                -handles 1\n                -pivots 1\n                -textures 1\n                -strokes 1\n                -motionTrails 1\n                -clipGhosts 1\n                -bluePencil 1\n                -greasePencils 0\n                -excludeObjectPreset \"All\" \n                -shadows 0\n                -captureSequenceNumber -1\n                -width 0\n                -height 0\n                -sceneRenderFilter 0\n                -displayMode \"centerEye\" \n                -viewColor 0 0 0 1 \n                -useCustomBackground 1\n                $editorName;\n            stereoCameraView -e -viewSelected 0 $editorName;\n            stereoCameraView -e \n                -pluginObjects \"gpuCacheDisplayFilter\" 1 \n                -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n                $editorName; };\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\tif ($useSceneConfig) {\n        string $configName = `getPanel -cwl (localizedPanelLabel(\"Current Layout\"))`;\n"
+		+ "        if (\"\" != $configName) {\n\t\t\tpanelConfiguration -edit -label (localizedPanelLabel(\"Current Layout\")) \n\t\t\t\t-userCreated false\n\t\t\t\t-defaultImage \"\"\n\t\t\t\t-image \"\"\n\t\t\t\t-sc false\n\t\t\t\t-configString \"global string $gMainPane; paneLayout -e -cn \\\"single\\\" -ps 1 100 100 $gMainPane;\"\n\t\t\t\t-removeAllPanels\n\t\t\t\t-ap false\n\t\t\t\t\t(localizedPanelLabel(\"Persp View\")) \n\t\t\t\t\t\"modelPanel\"\n"
+		+ "\t\t\t\t\t\"$panelName = `modelPanel -unParent -l (localizedPanelLabel(\\\"Persp View\\\")) -mbv $menusOkayInPanels `;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -cam `findStartUpCamera persp` \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"smoothShaded\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 1\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 0\\n    -activeComponentsXray 0\\n    -displayTextures 0\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 32768\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 1\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 911\\n    -height 976\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    -pluginObjects \\\"mayaUsdProxyShapeBaseDisplayFilter\\\" 1 \\n    $editorName\"\n"
+		+ "\t\t\t\t\t\"modelPanel -edit -l (localizedPanelLabel(\\\"Persp View\\\")) -mbv $menusOkayInPanels  $panelName;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -cam `findStartUpCamera persp` \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"smoothShaded\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 1\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 0\\n    -activeComponentsXray 0\\n    -displayTextures 0\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 32768\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 1\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 911\\n    -height 976\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    -pluginObjects \\\"mayaUsdProxyShapeBaseDisplayFilter\\\" 1 \\n    $editorName\"\n"
+		+ "\t\t\t\t$configName;\n\n            setNamedPanelLayout (localizedPanelLabel(\"Current Layout\"));\n        }\n\n        panelHistory -e -clear mainPanelHistory;\n        sceneUIReplacement -clear;\n\t}\n\n\ngrid -spacing 5 -size 12 -divisions 5 -displayAxes yes -displayGridLines yes -displayDivisionLines yes -displayPerspectiveLabels no -displayOrthographicLabels no -displayAxesBold yes -perspectiveLabelPosition axis -orthographicLabelPosition edge;\nviewManip -drawCompass 0 -compassAngle 0 -frontParameters \"\" -homeParameters \"\" -selectionLockParameters \"\";\n}\n");
+	setAttr ".st" 3;
+createNode script -n "sceneConfigurationScriptNode";
+	rename -uid "1CA47CAF-437F-2E82-9E0D-AF8CD34D05C6";
+	setAttr ".b" -type "string" "playbackOptions -min 1 -max 120 -ast 1 -aet 200 ";
+	setAttr ".st" 6;
+createNode nodeGraphEditorInfo -n "hyperShadePrimaryNodeEditorSavedTabsInfo";
+	rename -uid "5CF6A5C9-49C0-B1A1-56B8-2AB485FC1145";
+	setAttr ".tgi[0].tn" -type "string" "Untitled_1";
+	setAttr ".tgi[0].vl" -type "double2" -580.15870710529441 -328.57141551517361 ;
+	setAttr ".tgi[0].vh" -type "double2" 580.15870710529441 327.77776475305961 ;
 select -ne :time1;
 	setAttr ".o" 87;
 	setAttr ".unw" 87;
@@ -877,11 +1768,11 @@ select -ne :openPBR_shader1;
 	setAttr ".bc" -type "float3" 0.40000001 0.40000001 0.40000001 ;
 	setAttr ".sr" 0.5;
 select -ne :initialShadingGroup;
-	setAttr -s 28 ".dsm";
+	setAttr -s 2 ".dsm";
 	setAttr ".ro" yes;
-	setAttr -s 12 ".gn";
 select -ne :initialParticleSE;
 	setAttr ".ro" yes;
+select -ne :initialMaterialInfo;
 select -ne :defaultRenderGlobals;
 	addAttr -ci true -h true -sn "dss" -ln "defaultSurfaceShader" -dt "string";
 	setAttr ".ren" -type "string" "arnold";
@@ -900,12 +1791,49 @@ select -ne :defaultColorMgtGlobals;
 select -ne :hardwareRenderGlobals;
 	setAttr ".ctrs" 256;
 	setAttr ".btrs" 512;
-select -ne :ikSystem;
-	setAttr -s 4 ".sol";
-connectAttr "groupId457.id" "SmokeStackMeshShape.iog.og[0].gid";
+connectAttr "groupId1.id" "SmokeStackMeshShape.iog.og[0].gid";
 connectAttr ":initialShadingGroup.mwc" "SmokeStackMeshShape.iog.og[0].gco";
-connectAttr "groupId456.id" "SmokeStackMeshShape.ciog.cog[0].cgid";
-connectAttr "SmokeStackMeshShape.ciog.cog[0]" ":initialShadingGroup.dsm" -na;
+connectAttr "polyTweakUV9.out" "SmokeStackMeshShape.i";
+connectAttr "polyTweakUV9.uvtk[0]" "SmokeStackMeshShape.uvst[0].uvtw";
+relationship "link" ":lightLinker1" ":initialShadingGroup.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" ":initialParticleSE.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" ":initialShadingGroup.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" ":initialParticleSE.message" ":defaultLightSet.message";
+connectAttr "layerManager.dli[0]" "defaultLayer.id";
+connectAttr "renderLayerManager.rlmi[0]" "defaultRenderLayer.rlid";
+connectAttr "groupParts1.og" "polyMapDel1.ip";
+connectAttr "polySurfaceShape1.o" "groupParts1.ig";
+connectAttr "groupId1.id" "groupParts1.gi";
+connectAttr "polyMapDel1.out" "polyAutoProj1.ip";
+connectAttr "SmokeStackMeshShape.wm" "polyAutoProj1.mp";
+connectAttr "polyAutoProj1.out" "polyMapCut1.ip";
+connectAttr "polyMapCut1.out" "polyMapCut2.ip";
+connectAttr "polyMapCut2.out" "polyMapSew1.ip";
+connectAttr "polyMapSew1.out" "polyTweakUV1.ip";
+connectAttr "polyTweakUV1.out" "polyMapCut3.ip";
+connectAttr "polyMapCut3.out" "polyMapSew2.ip";
+connectAttr "polyMapSew2.out" "polyTweakUV2.ip";
+connectAttr "polyTweakUV2.out" "polyMapCut4.ip";
+connectAttr "polyMapCut4.out" "polyMapSew3.ip";
+connectAttr "polyMapSew3.out" "polyTweakUV3.ip";
+connectAttr "polyTweakUV3.out" "polyMapCut5.ip";
+connectAttr "polyMapCut5.out" "polyTweakUV4.ip";
+connectAttr "polyTweakUV4.out" "polyMapCut6.ip";
+connectAttr "polyMapCut6.out" "polyMapSew4.ip";
+connectAttr "polyMapSew4.out" "polyTweakUV5.ip";
+connectAttr "polyTweakUV5.out" "polyMapSew5.ip";
+connectAttr "polyMapSew5.out" "polyTweakUV6.ip";
+connectAttr "polyTweakUV6.out" "polyMapSew6.ip";
+connectAttr "polyMapSew6.out" "polyTweakUV7.ip";
+connectAttr "polyTweakUV7.out" "polyMapCut7.ip";
+connectAttr "polyMapCut7.out" "polyMapSew7.ip";
+connectAttr "polyMapSew7.out" "polyTweakUV8.ip";
+connectAttr "polyTweakUV8.out" "polyMapCut8.ip";
+connectAttr "polyMapCut8.out" "polyMapCut9.ip";
+connectAttr "polyMapCut9.out" "polyMapSew8.ip";
+connectAttr "polyMapSew8.out" "polyMapSew9.ip";
+connectAttr "polyMapSew9.out" "polyTweakUV9.ip";
+connectAttr "defaultRenderLayer.msg" ":defaultRenderingList1.r" -na;
 connectAttr "SmokeStackMeshShape.iog.og[0]" ":initialShadingGroup.dsm" -na;
-connectAttr "groupId457.msg" ":initialShadingGroup.gn" -na;
+connectAttr "groupId1.msg" ":initialShadingGroup.gn" -na;
 // End of Smoke Stack Mesh.ma
