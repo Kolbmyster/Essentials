@@ -1,6 +1,6 @@
 //Maya ASCII 2027 scene
 //Name: Bayou_Diorama.ma
-//Last modified: Mon, Dec 07, 2026 02:38:01 AM
+//Last modified: Mon, Dec 07, 2026 03:20:20 AM
 //Codeset: 1252
 file -rdi 1 -ns "FloorMesh" -rfn "FloorMeshRN" -op "v=0;" -typ "mayaAscii" "C:/Github/Essentials/DAGV1100and1200/Maya//assets/MiniBayou/FloorMesh.ma";
 file -rdi 1 -ns "Wall_Mesh" -rfn "Wall_MeshRN" -op "v=0;" -typ "mayaAscii" "C:/Github/Essentials/DAGV1100and1200/Maya//assets/MiniBayou/Wall Mesh.ma";
@@ -80,17 +80,17 @@ fileInfo "product" "Maya 2027";
 fileInfo "version" "2027";
 fileInfo "cutIdentifier" "202607171511-52c21617ee";
 fileInfo "osv" "Windows 11 Home v2009 (Build: 26300)";
-fileInfo "UUID" "92832D0A-4A18-2BA3-E8B7-5BB8EA4820F3";
+fileInfo "UUID" "31B36679-4C28-E0FA-7812-A9943FBD4E60";
 createNode transform -s -n "persp";
 	rename -uid "95964A76-4543-3AD9-891A-11A0F841F8A0";
 	setAttr ".v" no;
-	setAttr ".t" -type "double3" 38.122312090033333 40.422632830112249 50.622161119446503 ;
-	setAttr ".r" -type "double3" -27.938352729431667 -323.40000000039669 1.9808703595359689e-15 ;
+	setAttr ".t" -type "double3" 30.84440158418046 32.753314252069245 41.472300373775035 ;
+	setAttr ".r" -type "double3" -26.738352729431728 -323.80000000039479 -3.9414016198614439e-15 ;
 createNode camera -s -n "perspShape" -p "persp";
 	rename -uid "95D5FCD8-482C-04F1-E704-E8ABB27D67ED";
 	setAttr -k off ".v" no;
 	setAttr ".fl" 34.999999999999993;
-	setAttr ".coi" 76.046528933265932;
+	setAttr ".coi" 62.145028721933137;
 	setAttr ".imn" -type "string" "persp";
 	setAttr ".den" -type "string" "persp_depth";
 	setAttr ".man" -type "string" "persp_mask";
@@ -422,8 +422,8 @@ createNode areaLight -n "TVLight_DShape" -p "TVLight_D";
 	setAttr ".ai_exposure" 5;
 createNode lightLinker -s -n "lightLinker1";
 	rename -uid "81611C95-4440-A0DD-A0DF-D39CDB3C6819";
-	setAttr -s 171 ".lnk";
-	setAttr -s 171 ".slnk";
+	setAttr -s 172 ".lnk";
+	setAttr -s 172 ".slnk";
 createNode UsdDefaultSettings -n "UsdDefaultRenderSettings";
 	rename -uid "FDDA5339-4DF0-A051-F233-6284721F509A";
 	setAttr ".srl" -type "string" "#usda 1.0\n(\n    renderSettingsPrimPath = \"/Render/SceneRenderSettings\"\n)\n\ndef Scope \"Render\"\n{\n    def RenderSettings \"SceneRenderSettings\"\n    {\n        custom string adskUsd:externalCamera = \"|persp\" (\n            displayName = \"External Camera\"\n        )\n        rel products = </Render/BeautyProduct>\n    }\n\n    def RenderVar \"color\"\n    {\n        uniform string sourceName = \"color\"\n    }\n\n    def RenderProduct \"BeautyProduct\"\n    {\n        rel orderedVars = </Render/color>\n        token productName = \"./default.png\"\n    }\n}\n\n";
@@ -752,13 +752,13 @@ select -ne :defaultShaderList1;
 select -ne :postProcessList1;
 	setAttr -s 2 ".p";
 select -ne :defaultRenderUtilityList1;
-	setAttr -s 37 ".u";
+	setAttr -s 38 ".u";
 select -ne :defaultRenderingList1;
 	setAttr -s 22 ".r";
 select -ne :lightList1;
 	setAttr -s 20 ".l";
 select -ne :defaultTextureList1;
-	setAttr -s 37 ".tx";
+	setAttr -s 38 ".tx";
 select -ne :standardSurface1;
 	setAttr ".bc" -type "float3" 0.40000001 0.40000001 0.40000001 ;
 	setAttr ".sr" 0.5;
